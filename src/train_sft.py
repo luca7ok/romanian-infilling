@@ -20,6 +20,7 @@ class TrainConfig:
     no_delete_prob: float = 0.0
     merge_prob: float = 0.5
     random_merge: bool = False
+    one_direction: bool = False
     static_prob: float = 0.4
     lora_r: int = 32
     lora_alpha: int = 64
@@ -63,6 +64,7 @@ def parse_args() -> TrainConfig:
     parser.add_argument("--no_delete_prob", type=float, default=d.no_delete_prob)
     parser.add_argument("--merge_prob", type=float, default=d.merge_prob)
     parser.add_argument("--random_merge", action="store_true")
+    parser.add_argument("--one_direction", action="store_true")
     parser.add_argument("--static_prob", type=float, default=d.static_prob)
     parser.add_argument("--lora_r", type=int, default=d.lora_r)
     parser.add_argument("--lora_alpha", type=int, default=d.lora_alpha)
@@ -105,6 +107,7 @@ def main() -> None:
         no_delete_prob=cfg.no_delete_prob,
         merge_prob=cfg.merge_prob,
         random_merge=cfg.random_merge,
+        one_direction=cfg.one_direction,
         static_prob=cfg.static_prob,
     )
     model = dllm.utils.get_model(

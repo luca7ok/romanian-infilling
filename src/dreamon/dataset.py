@@ -32,6 +32,7 @@ class NoiseConfig:
     no_delete_prob: float = 0.0
     merge_prob: float = 0.5
     random_merge: bool = False
+    one_direction: bool = False
     static_prob: float = 0.4
     time_epsilon: float = 1e-3
 
@@ -93,6 +94,8 @@ def noise_middle(
         merge_prob = 1 - 1 / (1 + most * torch.rand(1, generator=generator).item())
     if torch.rand(1, generator=generator).item() >= cfg.static_prob:
         merge_prob *= 1 - drawn.float().mean().item()
+    if cfg.one_direction and n_delete > 0:
+        merge_prob = 0.0
     merge = torch.rand(len(clean), generator=generator) < merge_prob
     targets, keep = merge_masks(clean, masked, merge, expand_id, eos_id)
 

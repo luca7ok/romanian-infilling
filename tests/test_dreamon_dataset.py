@@ -133,6 +133,20 @@ def test_random_merge_can_shrink_the_gap_a_lot(tokenizer, expand_id):
     assert sum(sizes[True]) > sum(sizes[False])
 
 
+def test_one_direction_never_mixes_expand_and_delete(tokenizer, expand_id):
+    cfg = NoiseConfig(
+        no_delete_prob=0.5, merge_prob=0.85, static_prob=1.0, one_direction=True
+    )
+    items = list(DreamOnDataset([ROW] * 300, tokenizer, expand_id, cfg, seed=4))
+    kinds = set()
+    for item in items:
+        labels = item["labels"].tolist()
+        expands, deletes = expand_id in labels, tokenizer.eos_token_id in labels
+        assert not (expands and deletes)
+        kinds.add((expands, deletes))
+    assert {(True, False), (False, True)} <= kinds
+
+
 def test_seeded_dataset_is_repeatable(tokenizer, expand_id):
     fixed = DreamOnDataset([ROW], tokenizer, expand_id, seed=3)
     assert fixed[0]["input_ids"].tolist() == fixed[0]["input_ids"].tolist()
