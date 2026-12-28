@@ -116,6 +116,23 @@ def test_no_delete_prob_controls_deletions(tokenizer, expand_id):
     assert 0.55 < counts.count(0) / len(counts) < 0.8
 
 
+def test_random_merge_can_shrink_the_gap_a_lot(tokenizer, expand_id):
+    long_row = dict(ROW, middle=" " + " ".join(["cooked a big pot of pasta"] * 5))
+    middle_len = len(tokenizer.encode(long_row["middle"], add_special_tokens=False))
+    sizes = {}
+    for random_merge in (False, True):
+        cfg = NoiseConfig(
+            no_delete_prob=1.0, merge_prob=0.85, static_prob=1.0, random_merge=random_merge
+        )
+        items = DreamOnDataset([long_row] * 300, tokenizer, expand_id, cfg, seed=2)
+        sizes[random_merge] = [
+            int((item["labels"] != IGNORE_INDEX).sum()) for item in items
+        ]
+    assert min(sizes[True]) < middle_len / 4
+    assert max(sizes[True]) > middle_len / 2
+    assert sum(sizes[True]) > sum(sizes[False])
+
+
 def test_seeded_dataset_is_repeatable(tokenizer, expand_id):
     fixed = DreamOnDataset([ROW], tokenizer, expand_id, seed=3)
     assert fixed[0]["input_ids"].tolist() == fixed[0]["input_ids"].tolist()

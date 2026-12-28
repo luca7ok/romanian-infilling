@@ -19,6 +19,8 @@ class TrainConfig:
     max_delete: int = 64
     no_delete_prob: float = 0.0
     merge_prob: float = 0.5
+    random_merge: bool = False
+    static_prob: float = 0.4
     lora_r: int = 32
     lora_alpha: int = 64
     modules_to_save: str | None = None
@@ -60,6 +62,8 @@ def parse_args() -> TrainConfig:
     parser.add_argument("--max_delete", type=int, default=d.max_delete)
     parser.add_argument("--no_delete_prob", type=float, default=d.no_delete_prob)
     parser.add_argument("--merge_prob", type=float, default=d.merge_prob)
+    parser.add_argument("--random_merge", action="store_true")
+    parser.add_argument("--static_prob", type=float, default=d.static_prob)
     parser.add_argument("--lora_r", type=int, default=d.lora_r)
     parser.add_argument("--lora_alpha", type=int, default=d.lora_alpha)
     parser.add_argument("--modules_to_save", default=d.modules_to_save)
@@ -100,6 +104,8 @@ def main() -> None:
         max_delete=cfg.max_delete,
         no_delete_prob=cfg.no_delete_prob,
         merge_prob=cfg.merge_prob,
+        random_merge=cfg.random_merge,
+        static_prob=cfg.static_prob,
     )
     model = dllm.utils.get_model(
         dllm.utils.ModelArguments(
