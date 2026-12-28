@@ -1,0 +1,17 @@
+/data/
+/results/
+/third_party/
+
+checkpoints/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+wandb/
+
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
