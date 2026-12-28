@@ -16,6 +16,9 @@ class TrainConfig:
     model: str = "dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1"
     dreamon: bool = False
     time_weight: str = "inverse"
+    max_delete: int = 64
+    no_delete_prob: float = 0.0
+    merge_prob: float = 0.5
     lora_r: int = 32
     lora_alpha: int = 64
     modules_to_save: str | None = None
@@ -54,6 +57,9 @@ def parse_args() -> TrainConfig:
     parser.add_argument(
         "--time_weight", choices=("inverse", "linear"), default=d.time_weight
     )
+    parser.add_argument("--max_delete", type=int, default=d.max_delete)
+    parser.add_argument("--no_delete_prob", type=float, default=d.no_delete_prob)
+    parser.add_argument("--merge_prob", type=float, default=d.merge_prob)
     parser.add_argument("--lora_r", type=int, default=d.lora_r)
     parser.add_argument("--lora_alpha", type=int, default=d.lora_alpha)
     parser.add_argument("--modules_to_save", default=d.modules_to_save)
@@ -79,12 +85,22 @@ def main() -> None:
     import torch
     import transformers
 
-    from src.dreamon.dataset import DreamOnCollator, DreamOnDataset, load_expand_id
+    from src.dreamon.dataset import (
+        DreamOnCollator,
+        DreamOnDataset,
+        NoiseConfig,
+        load_expand_id,
+    )
     from src.dreamon.trainer import DreamOnTrainer
 
     transformers.set_seed(cfg.seed)
     tokenizer = dllm.utils.get_tokenizer(model_name_or_path=cfg.model)
     expand_id = load_expand_id(tokenizer)
+    noise = NoiseConfig(
+        max_delete=cfg.max_delete,
+        no_delete_prob=cfg.no_delete_prob,
+        merge_prob=cfg.merge_prob,
+    )
     model = dllm.utils.get_model(
         dllm.utils.ModelArguments(
             model_name_or_path=cfg.model,
@@ -114,12 +130,13 @@ def main() -> None:
         args=args,
         processing_class=tokenizer,
         train_dataset=DreamOnDataset(
-            load_rows(cfg, "train", cfg.train_limit), tokenizer, expand_id
+            load_rows(cfg, "train", cfg.train_limit), tokenizer, expand_id, noise
         ),
         eval_dataset=DreamOnDataset(
             load_rows(cfg, cfg.eval_split, cfg.eval_limit),
             tokenizer,
             expand_id,
+            noise,
             seed=cfg.seed,
         ),
         data_collator=DreamOnCollator(tokenizer.pad_token_id),

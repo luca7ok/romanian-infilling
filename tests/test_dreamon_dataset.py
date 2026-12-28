@@ -105,6 +105,17 @@ def test_deletions_are_capped_by_max_length(tokenizer, expand_id):
         DreamOnDataset([ROW], tokenizer, expand_id, NoiseConfig(length - 1))[0]
 
 
+def test_no_delete_prob_controls_deletions(tokenizer, expand_id):
+    never = NoiseConfig(no_delete_prob=1.0)
+    items = list(DreamOnDataset([ROW] * 50, tokenizer, expand_id, never, seed=1))
+    assert {int(i["clean_len"]) for i in items} == {6}
+    small = NoiseConfig(max_delete=2, no_delete_prob=0.5)
+    items = list(DreamOnDataset([ROW] * 400, tokenizer, expand_id, small, seed=1))
+    counts = [int(i["clean_len"]) - 6 for i in items]
+    assert set(counts) == {0, 1, 2}
+    assert 0.55 < counts.count(0) / len(counts) < 0.8
+
+
 def test_seeded_dataset_is_repeatable(tokenizer, expand_id):
     fixed = DreamOnDataset([ROW], tokenizer, expand_id, seed=3)
     assert fixed[0]["input_ids"].tolist() == fixed[0]["input_ids"].tolist()

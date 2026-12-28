@@ -29,6 +29,7 @@ DEFAULT_CONFIG = Path(__file__).parents[2] / "configs" / "dreamon.json"
 class NoiseConfig:
     max_length: int = 256
     max_delete: int = 64
+    no_delete_prob: float = 0.0
     merge_prob: float = 0.5
     static_prob: float = 0.4
     time_epsilon: float = 1e-3
@@ -131,6 +132,9 @@ class DreamOnDataset(Dataset):
             raise ValueError(f"{row['id']} is longer than {self.cfg.max_length} tokens")
         high = min(self.cfg.max_delete, room) + 1
         n_delete = int(torch.randint(high, (1,), generator=generator))
+        no_delete = self.cfg.no_delete_prob
+        if no_delete > 0 and torch.rand(1, generator=generator).item() < no_delete:
+            n_delete = 0
         gap_ids, gap_labels, t = noise_middle(
             middle,
             n_delete,
