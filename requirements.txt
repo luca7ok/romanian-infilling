@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+-e ./third_party/dllm
+lm_eval @ git+https://github.com/ZHZisZZ/lm-evaluation-harness@dca091dbee3d6ee1dab268e9f649aa64e8db97d8
+trl==0.24.0
+peft==0.17.1
+datasets==4.2.0
+scipy
+pytest
