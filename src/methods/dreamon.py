@@ -17,6 +17,7 @@ class DreamOnConfig:
     max_len: int = 128
     temperature: float = 0.0
     top_p: float = 1.0
+    expand_bias: float = 0.0
     trace: bool = False
     seed: int = 42
 
@@ -45,6 +46,7 @@ def fill(
     temperature: float = 0.0,
     top_p: float = 1.0,
     expand_id: int | None = None,
+    expand_bias: float = 0.0,
     trace: bool = False,
 ) -> dict:
     if init_len < 1 or max_len < 1:
@@ -70,6 +72,7 @@ def fill(
         logits = model(input_ids=canvas, logits_to_keep=positions).logits[0].float()
         n_forward += 1
         logits[:, mask_id] = -torch.inf
+        logits[:, expand_id] += expand_bias
         if len(gap) >= max_len or expansions_left == 0:
             logits[:, expand_id] = -torch.inf
 
@@ -109,6 +112,7 @@ def parse_args() -> DreamOnConfig:
     parser.add_argument("--max_len", type=int, default=d.max_len)
     parser.add_argument("--temperature", type=float, default=d.temperature)
     parser.add_argument("--top_p", type=float, default=d.top_p)
+    parser.add_argument("--expand_bias", type=float, default=d.expand_bias)
     parser.add_argument("--trace", action="store_true")
     parser.add_argument("--seed", type=int, default=d.seed)
     return DreamOnConfig(**vars(parser.parse_args()))
@@ -135,6 +139,7 @@ def main() -> None:
         max_len=cfg.max_len,
         temperature=cfg.temperature,
         top_p=cfg.top_p,
+        expand_bias=cfg.expand_bias,
         trace=cfg.trace,
     )
     print(cfg.prefix + tokenizer.decode(result["middle_ids"]) + cfg.suffix)

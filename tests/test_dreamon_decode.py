@@ -99,6 +99,13 @@ def test_expand_is_forbidden_at_max_len():
     assert result == {"middle_ids": [A] * 6, "n_forward": 6, "final_len": 6}
 
 
+def test_expand_bias_can_stop_expansion():
+    script = {i: {EXPAND: 6, A: 5} for i in range(4)}
+    assert run(FakeModel([script], repeat=True), 1, max_len=3)["final_len"] == 3
+    result = run(FakeModel([script], repeat=True), 1, max_len=3, expand_bias=-2.0)
+    assert result == {"middle_ids": [A], "n_forward": 1, "final_len": 1}
+
+
 def test_expand_delete_cycle_terminates():
     script = {0: {EXPAND: 5, A: 1}, 1: {EOS: 9}}
     result = run(FakeModel([script], repeat=True), 1, max_len=5)
