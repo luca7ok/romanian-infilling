@@ -5,7 +5,7 @@ Needs Linux, an NVIDIA GPU and [uv](https://docs.astral.sh/uv/getting-started/in
 ## 1. Get the code
 
 ```bash
-git clone <repo-url> romanian-infilling
+git clone https://github.com/luca7ok/romanian-infilling.git
 cd romanian-infilling
 git clone https://github.com/ZHZisZZ/dllm third_party/dllm
 git -C third_party/dllm checkout ca176752
