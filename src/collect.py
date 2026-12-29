@@ -1,7 +1,5 @@
-import argparse
 import csv
 import json
-from dataclasses import dataclass
 from pathlib import Path
 
 COLUMNS = (
@@ -20,24 +18,10 @@ COLUMNS = (
 )
 
 
-@dataclass
-class CollectConfig:
-    results_dir: Path = Path("results")
-    output: Path = Path("results/all.csv")
-
-
 def sort_key(row: dict) -> tuple:
     init_len = row["init_len"]
-    is_number = isinstance(init_len, int)
-    return (
-        row["dataset"],
-        row["method"],
-        row["checkpoint"],
-        row["strip_diacritics"],
-        not is_number,
-        init_len if is_number else 0,
-        str(init_len),
-    )
+    order = init_len if isinstance(init_len, int) else float("inf")
+    return (row["dataset"], row["method"], row["checkpoint"], row["strip_diacritics"], order)
 
 
 def collect(results_dir: Path) -> list[dict]:
@@ -52,22 +36,3 @@ def write_csv(rows: list[dict], output: Path) -> None:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
-
-
-def parse_args() -> CollectConfig:
-    defaults = CollectConfig()
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--results_dir", type=Path, default=defaults.results_dir)
-    parser.add_argument("--output", type=Path, default=defaults.output)
-    return CollectConfig(**vars(parser.parse_args()))
-
-
-def main() -> None:
-    cfg = parse_args()
-    rows = collect(cfg.results_dir)
-    write_csv(rows, cfg.output)
-    print(f"{len(rows)} summaries -> {cfg.output}")
-
-
-if __name__ == "__main__":
-    main()
