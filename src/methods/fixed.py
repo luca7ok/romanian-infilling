@@ -7,7 +7,6 @@ def fill(
     prefix_ids: list[int],
     suffix_ids: list[int],
     init_len: int,
-    temperature: float = 0.0,
 ) -> dict:
     if init_len < 1:
         raise ValueError("init_len must be at least 1")
@@ -16,7 +15,7 @@ def fill(
     config = MDLMSamplerConfig(
         steps=init_len,
         block_size=len(canvas),
-        temperature=temperature,
+        temperature=0.0,
         remasking="low_confidence",
         suppress_tokens=[mask_id],
     )

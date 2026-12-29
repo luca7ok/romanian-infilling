@@ -1,34 +1,6 @@
-import argparse
-from dataclasses import dataclass
-from pathlib import Path
-
 import torch
 
 from src.dreamon.dataset import load_expand_id
-
-
-@dataclass
-class DreamOnConfig:
-    ckpt: Path | None = None
-    model: str = "dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1"
-    prefix: str = "Tom was hungry after work, so he"
-    suffix: str = " and ate all of it."
-    init_len: int = 3
-    max_len: int = 128
-    temperature: float = 0.0
-    top_p: float = 1.0
-    expand_bias: float = 0.0
-    delete_bias: float = 0.0
-    trace: bool = False
-    seed: int = 42
-
-
-def sample_token(logits: torch.Tensor, temperature: float, top_p: float) -> int:
-    if temperature == 0:
-        return int(logits.argmax())
-    probs, tokens = (logits / temperature).softmax(-1).sort(descending=True)
-    probs[probs.cumsum(-1) - probs >= top_p] = 0
-    return int(tokens[torch.multinomial(probs, 1)])
 
 
 def format_gap(gap: list[int], tokenizer, names: dict[int, str]) -> str:
@@ -44,17 +16,12 @@ def fill(
     init_len: int,
     *,
     max_len: int = 128,
-    temperature: float = 0.0,
-    top_p: float = 1.0,
     expand_id: int | None = None,
     expand_bias: float = 0.0,
-    delete_bias: float = 0.0,
     trace: bool = False,
 ) -> dict:
     if init_len < 1 or max_len < 1:
         raise ValueError("init_len and max_len must be at least 1")
-    if temperature < 0 or not 0 < top_p <= 1:
-        raise ValueError("temperature must be >= 0 and top_p in (0, 1]")
     mask_id, eos_id = tokenizer.mask_token_id, tokenizer.eos_token_id
     if expand_id is None:
         expand_id = load_expand_id(tokenizer)
@@ -75,13 +42,12 @@ def fill(
         n_forward += 1
         logits[:, mask_id] = -torch.inf
         logits[:, expand_id] += expand_bias
-        logits[:, eos_id] += delete_bias
         if len(gap) >= max_len or expansions_left == 0:
             logits[:, expand_id] = -torch.inf
 
         best = int(logits.softmax(-1).amax(-1).argmax())
         position = masked[best]
-        token = sample_token(logits[best], temperature, top_p)
+        token = int(logits[best].argmax())
         before, after = gap[:position], gap[position + 1 :]
         committed = before + [token] + after
         if token == expand_id:
@@ -102,54 +68,3 @@ def fill(
             print(f"{n_forward:>4}  {row}  {size}  {edit}")
 
     return {"middle_ids": gap, "n_forward": n_forward, "final_len": len(gap)}
-
-
-def parse_args() -> DreamOnConfig:
-    d = DreamOnConfig()
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--ckpt", type=Path, default=d.ckpt)
-    parser.add_argument("--model", default=d.model)
-    parser.add_argument("--prefix", default=d.prefix)
-    parser.add_argument("--suffix", default=d.suffix)
-    parser.add_argument("--init_len", type=int, default=d.init_len)
-    parser.add_argument("--max_len", type=int, default=d.max_len)
-    parser.add_argument("--temperature", type=float, default=d.temperature)
-    parser.add_argument("--top_p", type=float, default=d.top_p)
-    parser.add_argument("--expand_bias", type=float, default=d.expand_bias)
-    parser.add_argument("--delete_bias", type=float, default=d.delete_bias)
-    parser.add_argument("--trace", action="store_true")
-    parser.add_argument("--seed", type=int, default=d.seed)
-    return DreamOnConfig(**vars(parser.parse_args()))
-
-
-def main() -> None:
-    cfg = parse_args()
-
-    import dllm
-    import peft
-    import transformers
-
-    transformers.set_seed(cfg.seed)
-    tokenizer = dllm.utils.get_tokenizer(model_name_or_path=cfg.model)
-    model = dllm.utils.get_model(model_name_or_path=cfg.model)
-    if cfg.ckpt is not None:
-        model = peft.PeftModel.from_pretrained(model, str(cfg.ckpt))
-    result = fill(
-        model.eval(),
-        tokenizer,
-        tokenizer.encode(cfg.prefix, add_special_tokens=False),
-        tokenizer.encode(cfg.suffix, add_special_tokens=False),
-        cfg.init_len,
-        max_len=cfg.max_len,
-        temperature=cfg.temperature,
-        top_p=cfg.top_p,
-        expand_bias=cfg.expand_bias,
-        delete_bias=cfg.delete_bias,
-        trace=cfg.trace,
-    )
-    print(cfg.prefix + tokenizer.decode(result["middle_ids"]) + cfg.suffix)
-    print(f"final_len={result['final_len']} n_forward={result['n_forward']}")
-
-
-if __name__ == "__main__":
-    main()

@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from src.methods.dreamon import fill, sample_token
+from src.methods.dreamon import fill
 
 VOCAB = ["[mask]", "[eos]", "[expand]", "cooked", "a", "big", "pot", "of", "pasta"]
 VOCAB += ["he", "and", "ate"]
@@ -106,13 +106,6 @@ def test_expand_bias_can_stop_expansion():
     assert result == {"middle_ids": [A], "n_forward": 1, "final_len": 1}
 
 
-def test_delete_bias_can_stop_deletion():
-    script = {i: {EOS: 6, A: 5} for i in range(4)}
-    assert run(FakeModel([script], repeat=True), 3)["final_len"] == 0
-    result = run(FakeModel([script], repeat=True), 3, delete_bias=-2.0)
-    assert result == {"middle_ids": [A] * 3, "n_forward": 3, "final_len": 3}
-
-
 def test_expand_delete_cycle_terminates():
     script = {0: {EXPAND: 5, A: 1}, 1: {EOS: 9}}
     result = run(FakeModel([script], repeat=True), 1, max_len=5)
@@ -124,17 +117,7 @@ def test_mask_token_is_never_written():
     assert result["middle_ids"] == [BIG]
 
 
-def test_sampling_respects_temperature_and_top_p():
-    torch.manual_seed(0)
-    logits = torch.tensor([0.5, 0.3, 0.15, 0.05]).log()
-    draws = lambda **cfg: {sample_token(logits, **cfg) for _ in range(300)}
-    assert draws(temperature=0.0, top_p=1.0) == {0}
-    assert draws(temperature=1.0, top_p=1.0) == {0, 1, 2, 3}
-    assert draws(temperature=1.0, top_p=0.7) == {0, 1}
-    assert draws(temperature=1.0, top_p=0.1) == {0}
-
-
 def test_invalid_settings_are_rejected():
-    for init_len, cfg in ((0, {}), (3, {"top_p": 0.0}), (3, {"temperature": -1.0})):
+    for init_len, cfg in ((0, {}), (3, {"max_len": 0})):
         with pytest.raises(ValueError):
             run(FakeModel([]), init_len, **cfg)
