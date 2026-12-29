@@ -123,9 +123,9 @@ def main() -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     commit = git_commit()
     start = time.time()
+    encode = lambda text: tokenizer.encode(text, add_special_tokens=False)
     with open(path, "w", encoding="utf-8") as handle:
         for i, row in enumerate(rows):
-            encode = lambda text: tokenizer.encode(text, add_special_tokens=False)
             prefix_ids, suffix_ids = encode(row["prefix"]), encode(row["suffix"])
             true_len = len(encode(row["middle"]))
             init_len = true_len if cfg.method == "oracle" else int(cfg.init_len)
