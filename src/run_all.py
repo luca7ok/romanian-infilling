@@ -8,24 +8,28 @@ from pathlib import Path
 
 from src.collect import collect, write_csv
 from src.eval import write_summary
-from src.run import ALIASES, RunConfig, output_path, parse_value
+from src.run import ALIASES, RunConfig, output_path
 
 INIT_LENS = {"roc": (8, 16, 32), "rowiki": (8, 16, 32), "laroseda": (2, 4, 8, 16)}
 CHECKPOINTS = {
-    "fixed": ("base", "sft", "sft_adapt"),
-    "oracle": ("base", "sft", "sft_adapt"),
-    "cal": ("base", "sft", "sft_adapt"),
+    "fixed": ("base", "sft"),
+    "oracle": ("base", "sft"),
+    "cal": ("base", "sft"),
     "dreamon": ("dreamon",),
 }
 ROMANIAN = ("rowiki", "laroseda")
 CKPTS = {
-    "dreamon:roc": "checkpoints/dreamon_roc_1d_e3/checkpoint-final",
-    "dreamon:rowiki": "checkpoints/dreamon_rowiki_d16/checkpoint-final",
-    "dreamon:laroseda": "checkpoints/dreamon_laroseda_1d/checkpoint-final",
+    ("sft", "roc"): "checkpoints/sft_roc/checkpoint-final",
+    ("sft", "rowiki"): "checkpoints/sft_rowiki/checkpoint-final",
+    ("sft", "laroseda"): "checkpoints/sft_laroseda/checkpoint-final",
+    ("dreamon", "roc"): "checkpoints/dreamon_roc_1d_e3/checkpoint-final",
+    ("dreamon", "rowiki"): "checkpoints/dreamon_rowiki_d16/checkpoint-final",
+    ("dreamon", "laroseda"): "checkpoints/dreamon_laroseda_1d/checkpoint-final",
 }
 OPTIONS = {
-    "dreamon": {"max_len": 64},
-    "dreamon:rowiki": {"expand_bias": -1.0, "max_len": 100},
+    ("dreamon", "roc"): {"max_len": 64},
+    ("dreamon", "rowiki"): {"max_len": 100, "expand_bias": -1.0},
+    ("dreamon", "laroseda"): {"max_len": 64},
 }
 
 
@@ -36,11 +40,8 @@ class RunAllConfig:
     split: str = "test"
     limit: int | None = None
     results_dir: Path = Path("results")
-    ckpt_pattern: str = "checkpoints/{kind}_{dataset}/checkpoint-final"
-    ckpts: dict[str, str] = field(default_factory=lambda: dict(CKPTS))
-    options: dict[str, dict[str, float | int | str]] = field(
-        default_factory=lambda: {k: dict(v) for k, v in OPTIONS.items()}
-    )
+    ckpts: dict[tuple[str, str], str] = field(default_factory=lambda: dict(CKPTS))
+    options: dict[tuple[str, str], dict] = field(default_factory=lambda: dict(OPTIONS))
     dry_run: bool = False
 
 
@@ -53,24 +54,13 @@ class Setting:
     ckpt: Path | None
 
 
-def checkpoint(cfg: RunAllConfig, kind: str, dataset: str) -> Path | None:
-    if kind == "base":
-        return None
-    path = cfg.ckpts.get(f"{kind}:{dataset}") or cfg.ckpts.get(kind)
-    return Path(path or cfg.ckpt_pattern.format(kind=kind, dataset=dataset))
-
-
-def options_for(cfg: RunAllConfig, method: str, dataset: str) -> dict:
-    return {**cfg.options.get(method, {}), **cfg.options.get(f"{method}:{dataset}", {})}
-
-
 def settings(cfg: RunAllConfig) -> list[Setting]:
     found = []
     for dataset in cfg.datasets:
         for method in cfg.methods:
             lens = ("oracle",) if method == "oracle" else INIT_LENS[dataset]
             for kind in CHECKPOINTS[method]:
-                ckpt = checkpoint(cfg, kind, dataset)
+                ckpt = None if kind == "base" else Path(cfg.ckpts[kind, dataset])
                 found += [Setting(method, dataset, kind, str(n), ckpt) for n in lens]
     return found
 
@@ -85,7 +75,7 @@ def run_config(cfg: RunAllConfig, setting: Setting) -> RunConfig:
         split=cfg.split,
         limit=cfg.limit,
         results_dir=cfg.results_dir,
-        options=options_for(cfg, setting.method, setting.dataset),
+        options=dict(cfg.options.get((setting.method, setting.dataset), {})),
     )
 
 
@@ -133,21 +123,8 @@ def command(run: RunConfig) -> list[str]:
 def write_stripped(cfg: RunAllConfig, planned: list[Setting]) -> None:
     for setting in planned:
         path = output_path(run_config(cfg, setting))
-        plain, stripped = summary_path(path), summary_path(path, True)
-        if setting.dataset not in ROMANIAN or not plain.exists():
-            continue
-        if not stripped.exists() or stripped.stat().st_mtime < plain.stat().st_mtime:
+        if setting.dataset in ROMANIAN and summary_path(path).exists():
             write_summary(path, strip_diacritics=True)
-
-
-def parse_pairs(pairs: list[str], flag: str) -> list[tuple[str, str]]:
-    parsed = []
-    for pair in pairs:
-        key, sep, value = pair.partition("=")
-        if not sep or not key:
-            raise SystemExit(f"{flag} expects key=value, got {pair!r}")
-        parsed.append((key, value))
-    return parsed
 
 
 def parse_args() -> RunAllConfig:
@@ -158,21 +135,8 @@ def parse_args() -> RunAllConfig:
     parser.add_argument("--split", default=d.split)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--results_dir", type=Path, default=d.results_dir)
-    parser.add_argument("--ckpt_pattern", default=d.ckpt_pattern)
-    parser.add_argument("--ckpt", action="append", default=[], metavar="KIND[:DATASET]=PATH")
-    parser.add_argument(
-        "--opt", action="append", default=[], metavar="METHOD[:DATASET]:KEY=VALUE"
-    )
     parser.add_argument("--dry_run", action="store_true")
-    args = vars(parser.parse_args())
-    for key, value in parse_pairs(args.pop("ckpt"), "--ckpt"):
-        d.ckpts[key] = value
-    for key, value in parse_pairs(args.pop("opt"), "--opt"):
-        scope, sep, name = key.rpartition(":")
-        if not sep or not scope:
-            raise SystemExit(f"--opt key needs a method, like dreamon:{key}")
-        d.options.setdefault(scope, {})[name] = parse_value(value)
-    return RunAllConfig(**args, ckpts=d.ckpts, options=d.options)
+    return RunAllConfig(**vars(parser.parse_args()))
 
 
 def main() -> None:
