@@ -24,7 +24,7 @@ def test_checkpoint_and_option_lookup():
     assert ckpt["sft", "rowiki"] == Path("ckpt/sft_all")
     assert ckpt["sft_adapt", "rowiki"] == Path("checkpoints/sft_adapt_rowiki/checkpoint-final")
     runs = {(s.method, s.dataset): run_config(cfg, s) for s in settings(cfg)}
-    assert runs["dreamon", "rowiki"].options == {"max_len": 64, "expand_bias": -1.0}
+    assert runs["dreamon", "rowiki"].options == {"max_len": 100, "expand_bias": -1.0}
     assert runs["dreamon", "roc"].options == {"max_len": 64}
     assert runs["fixed", "roc"].options == {}
 

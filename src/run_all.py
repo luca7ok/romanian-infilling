@@ -25,7 +25,7 @@ CKPTS = {
 }
 OPTIONS = {
     "dreamon": {"max_len": 64},
-    "dreamon:rowiki": {"expand_bias": -1.0},
+    "dreamon:rowiki": {"expand_bias": -1.0, "max_len": 100},
 }
 
 
