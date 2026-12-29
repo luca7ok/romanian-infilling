@@ -149,6 +149,24 @@ def test_prepare_laroseda_keeps_splits_apart(tmp_path: Path):
     assert not {e["id"] for e in splits["train"]} & {e["id"] for e in splits["dev"]}
 
 
+def test_prepare_laroseda_keeps_the_whole_test_set(tmp_path: Path):
+    raw = tmp_path / "laroseda"
+    raw.mkdir()
+    long = " ".join(["cuvânt"] * 40)
+    contents = {
+        "test": ["merge foarte bine", "nu merge deloc azi", long, "da"],
+        "train": ["merge foarte bine", "nu merge deloc azi bine", long, "e ok"],
+    }
+    for split, texts in contents.items():
+        reviews = [{"index": str(i), "title": "", "content": t} for i, t in enumerate(texts)]
+        (raw / f"laroseda_{split}.json").write_text(json.dumps({"reviews": reviews}))
+    cfg = DataPrepConfig(raw_dir=tmp_path, laroseda_dev=0, min_words=5, max_tokens=20)
+    splits, dropped = prepare_laroseda(cfg, word_count)
+    assert [full_text(e) for e in splits["test"]] == contents["test"][:3]
+    assert [full_text(e) for e in splits["train"]] == ["nu merge deloc azi bine"]
+    assert dropped == {"no room for a gap": 1, "too short": 2, "duplicate": 1}
+
+
 def test_prepare_roc_hides_third_sentence(tmp_path: Path):
     path = tmp_path / "roc.csv"
     columns = ["storyid", "storytitle"] + [f"sentence{i}" for i in range(1, 6)]

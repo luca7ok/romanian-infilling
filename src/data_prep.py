@@ -180,6 +180,20 @@ def filter_examples(
     yield from flush(batch)
 
 
+def keep_gaps(
+    examples: Iterable[Example], dropped: Counter, seen: set[str]
+) -> Iterator[Example]:
+    for example in examples:
+        text = full_text(example).lower()
+        if not example["middle"]:
+            dropped["no room for a gap"] += 1
+        elif text in seen:
+            dropped["duplicate"] += 1
+        else:
+            seen.add(text)
+            yield example
+
+
 def rowiki_examples(
     articles: Iterable[dict[str, str]], seed: int, dropped: Counter
 ) -> Iterator[Example]:
@@ -255,18 +269,15 @@ def prepare_laroseda(
 ) -> tuple[dict[str, list[Example]], Counter]:
     dropped: Counter = Counter()
     seen: set[str] = set()
-    kept = {}
-    for split in ("test", "train"):
-        stream = laroseda_examples(
-            load_laroseda(cfg, split), cfg.laroseda_max_gap, cfg.seed
-        )
-        kept[split] = list(filter_examples(stream, count_tokens, cfg, dropped, seen))
-    train = kept["train"]
+    stream = laroseda_examples(load_laroseda(cfg, "test"), cfg.laroseda_max_gap, cfg.seed)
+    test = list(keep_gaps(stream, dropped, seen))
+    stream = laroseda_examples(load_laroseda(cfg, "train"), cfg.laroseda_max_gap, cfg.seed)
+    train = list(filter_examples(stream, count_tokens, cfg, dropped, seen))
     random.Random(cfg.seed).shuffle(train)
     return {
         "train": train[cfg.laroseda_dev :],
         "dev": train[: cfg.laroseda_dev],
-        "test": kept["test"],
+        "test": test,
     }, dropped
 
 
