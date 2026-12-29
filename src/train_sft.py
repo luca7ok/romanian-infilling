@@ -25,6 +25,7 @@ class TrainConfig:
     lora_r: int = 32
     lora_alpha: int = 64
     modules_to_save: str | None = None
+    max_length: int = 192
     learning_rate: float = 2e-4
     epochs: float = 1.0
     max_steps: int = -1
@@ -69,6 +70,7 @@ def parse_args() -> TrainConfig:
     parser.add_argument("--lora_r", type=int, default=d.lora_r)
     parser.add_argument("--lora_alpha", type=int, default=d.lora_alpha)
     parser.add_argument("--modules_to_save", default=d.modules_to_save)
+    parser.add_argument("--max_length", type=int, default=d.max_length)
     parser.add_argument("--learning_rate", type=float, default=d.learning_rate)
     parser.add_argument("--epochs", type=float, default=d.epochs)
     parser.add_argument("--max_steps", type=int, default=d.max_steps)
@@ -82,15 +84,14 @@ def parse_args() -> TrainConfig:
     return TrainConfig(**vars(parser.parse_args()))
 
 
-def main() -> None:
-    cfg = parse_args()
-    if not cfg.dreamon:
-        raise SystemExit("only --dreamon is implemented; plain SFT is Task 4")
-
-    import dllm
-    import torch
-    import transformers
-
+def dreamon_trainer(
+    cfg: TrainConfig,
+    tokenizer,
+    model,
+    args,
+    train_rows: list[dict[str, str]],
+    eval_rows: list[dict[str, str]],
+):
     from src.dreamon.dataset import (
         DreamOnCollator,
         DreamOnDataset,
@@ -99,8 +100,6 @@ def main() -> None:
     )
     from src.dreamon.trainer import DreamOnTrainer
 
-    transformers.set_seed(cfg.seed)
-    tokenizer = dllm.utils.get_tokenizer(model_name_or_path=cfg.model)
     expand_id = load_expand_id(tokenizer)
     noise = NoiseConfig(
         max_delete=cfg.max_delete,
@@ -110,6 +109,52 @@ def main() -> None:
         one_direction=cfg.one_direction,
         static_prob=cfg.static_prob,
     )
+    return DreamOnTrainer(
+        model=model,
+        args=args,
+        processing_class=tokenizer,
+        train_dataset=DreamOnDataset(train_rows, tokenizer, expand_id, noise),
+        eval_dataset=DreamOnDataset(
+            eval_rows, tokenizer, expand_id, noise, seed=cfg.seed
+        ),
+        data_collator=DreamOnCollator(tokenizer.pad_token_id),
+        expand_id=expand_id,
+        time_weight=cfg.time_weight,
+    )
+
+
+def sft_trainer(
+    cfg: TrainConfig,
+    tokenizer,
+    model,
+    args,
+    train_rows: list[dict[str, str]],
+    eval_rows: list[dict[str, str]],
+):
+    import dllm
+
+    from src.infill_data import InfillCollator, InfillDataset
+
+    tokenizer.padding_side = "right"
+    return dllm.core.trainers.MDLMTrainer(
+        model=model,
+        args=args,
+        processing_class=tokenizer,
+        train_dataset=InfillDataset(train_rows, tokenizer, cfg.max_length),
+        eval_dataset=InfillDataset(eval_rows, tokenizer, cfg.max_length),
+        data_collator=InfillCollator(tokenizer.pad_token_id),
+    )
+
+
+def main() -> None:
+    cfg = parse_args()
+
+    import dllm
+    import torch
+    import transformers
+
+    transformers.set_seed(cfg.seed)
+    tokenizer = dllm.utils.get_tokenizer(model_name_or_path=cfg.model)
     model = dllm.utils.get_model(
         dllm.utils.ModelArguments(
             model_name_or_path=cfg.model,
@@ -134,23 +179,14 @@ def main() -> None:
         remove_unused_columns=False,
         seed=cfg.seed,
     )
-    trainer = DreamOnTrainer(
-        model=model,
-        args=args,
-        processing_class=tokenizer,
-        train_dataset=DreamOnDataset(
-            load_rows(cfg, "train", cfg.train_limit), tokenizer, expand_id, noise
-        ),
-        eval_dataset=DreamOnDataset(
-            load_rows(cfg, cfg.eval_split, cfg.eval_limit),
-            tokenizer,
-            expand_id,
-            noise,
-            seed=cfg.seed,
-        ),
-        data_collator=DreamOnCollator(tokenizer.pad_token_id),
-        expand_id=expand_id,
-        time_weight=cfg.time_weight,
+    make_trainer = dreamon_trainer if cfg.dreamon else sft_trainer
+    trainer = make_trainer(
+        cfg,
+        tokenizer,
+        model,
+        args,
+        load_rows(cfg, "train", cfg.train_limit),
+        load_rows(cfg, cfg.eval_split, cfg.eval_limit),
     )
     trainer.train()
     metrics = trainer.evaluate()
@@ -167,7 +203,7 @@ def main() -> None:
         json.dumps(record, default=str, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(metrics | {"peak_gpu_gb": record["peak_gpu_gb"]}, indent=2))
-    if metrics.get("eval_expand_predicted") == 0:
+    if cfg.dreamon and metrics.get("eval_expand_predicted") == 0:
         print("[expand] was never predicted: retry with --modules_to_save")
 
 
