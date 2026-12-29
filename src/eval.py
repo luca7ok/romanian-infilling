@@ -117,7 +117,7 @@ def summarize(path: Path, strip_diacritics: bool = False) -> dict:
         "strip_diacritics": strip_diacritics,
         "n_examples": len(rows),
         **means,
-        "git_commit": git_commit(),
+        "git_commit": rows[0].get("git_commit") or git_commit(),
     }
 
 

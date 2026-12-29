@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from src.collect import collect, write_csv
-from src.eval import bleu2, rouge_l, words, write_summary
+from src.eval import bleu2, rouge_l, summarize, words, write_summary
 
 ROMANIAN_REF = " Și-a cumpărat o mașină nouă."
 ROMANIAN_PRED = " și-a cumparat o mașină roșie"
@@ -113,6 +113,15 @@ def test_summary_and_collect(tmp_path: Path):
         ("rowiki", "fixed", "base", "8", "True"),
         ("rowiki", "oracle", "sft_ro", "oracle", "False"),
     ]
+
+
+def test_summary_keeps_the_commit_that_made_the_results(tmp_path: Path):
+    path = tmp_path / "rowiki" / "dreamon" / "d16_L8.jsonl"
+    path.parent.mkdir(parents=True)
+    row = {"reference": " a", "prediction": " a", "true_len": 1, "final_len": 1}
+    row |= {"n_forward": 1, "git_commit": "abc123"}
+    path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    assert summarize(path)["git_commit"] == "abc123"
 
 
 def test_empty_results_are_rejected(tmp_path: Path):
