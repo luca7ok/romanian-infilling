@@ -1,5 +1,6 @@
 import argparse
 import importlib.util
+import json
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -22,7 +23,10 @@ CKPTS = {
     "dreamon:rowiki": "checkpoints/dreamon_rowiki_d16/checkpoint-final",
     "dreamon:laroseda": "checkpoints/dreamon_laroseda_1d/checkpoint-final",
 }
-OPTIONS = {"dreamon": {"max_len": 64}, "dreamon:rowiki": {"expand_bias": -1.0}}
+OPTIONS = {
+    "dreamon": {"max_len": 64},
+    "dreamon:rowiki": {"expand_bias": -1.0},
+}
 
 
 @dataclass
@@ -72,13 +76,12 @@ def settings(cfg: RunAllConfig) -> list[Setting]:
 
 
 def run_config(cfg: RunAllConfig, setting: Setting) -> RunConfig:
-    name = setting.kind if cfg.limit is None else f"{setting.kind}-n{cfg.limit}"
     return RunConfig(
         method=setting.method,
         dataset=setting.dataset,
         init_len=setting.init_len,
         ckpt=setting.ckpt,
-        name=name,
+        name=setting.kind,
         split=cfg.split,
         limit=cfg.limit,
         results_dir=cfg.results_dir,
@@ -91,8 +94,18 @@ def summary_path(path: Path, stripped: bool = False) -> Path:
     return path.with_name(path.stem + suffix)
 
 
+def finished(run: RunConfig) -> bool:
+    path = output_path(run)
+    if not summary_path(path).exists():
+        return False
+    with open(path, encoding="utf-8") as handle:
+        row = json.loads(handle.readline())
+    ckpt = None if run.ckpt is None else str(run.ckpt)
+    return row.get("ckpt") == ckpt and row.get("options") == run.options
+
+
 def status(cfg: RunAllConfig, setting: Setting) -> str:
-    if summary_path(output_path(run_config(cfg, setting))).exists():
+    if finished(run_config(cfg, setting)):
         return "done"
     module = ALIASES.get(setting.method, setting.method)
     if importlib.util.find_spec(f"src.methods.{module}") is None:
@@ -120,8 +133,10 @@ def command(run: RunConfig) -> list[str]:
 def write_stripped(cfg: RunAllConfig, planned: list[Setting]) -> None:
     for setting in planned:
         path = output_path(run_config(cfg, setting))
-        done = summary_path(path).exists()
-        if setting.dataset in ROMANIAN and done and not summary_path(path, True).exists():
+        plain, stripped = summary_path(path), summary_path(path, True)
+        if setting.dataset not in ROMANIAN or not plain.exists():
+            continue
+        if not stripped.exists() or stripped.stat().st_mtime < plain.stat().st_mtime:
             write_summary(path, strip_diacritics=True)
 
 

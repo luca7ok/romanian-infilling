@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 from src.run import output_path
@@ -47,12 +48,33 @@ def test_status_skips_finished_and_missing(tmp_path):
     dreamon = planned["dreamon", "dreamon", "rowiki", "8"]
     assert status(cfg, dreamon) == "todo"
     assert status(cfg, planned["fixed", "sft", "roc", "8"]).startswith("missing")
+    run = run_config(cfg, dreamon)
+    path = output_path(run)
+    path.parent.mkdir(parents=True)
+    row = {"reference": " Ce faceţi?", "prediction": " ce faceti", "true_len": 4, "final_len": 3}
+    row |= {"n_forward": 9, "ckpt": str(tmp_path), "options": run.options}
+    path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    summary = path.with_name(path.stem + ".summary.json")
+    summary.write_text("{}", encoding="utf-8")
+    assert status(cfg, dreamon) == "done"
+    write_stripped(cfg, [dreamon])
+    stripped = path.with_name(path.stem + ".stripped.summary.json")
+    assert json.loads(stripped.read_text())["rouge_l"] == 1.0
+    changed = RunAllConfig(results_dir=tmp_path, ckpts={"dreamon": str(tmp_path)}, options={"dreamon": {"max_len": 32}})
+    assert status(changed, dreamon) == "todo"
+
+
+def test_stale_stripped_summary_is_rewritten(tmp_path):
+    cfg = RunAllConfig(results_dir=tmp_path, ckpts={"dreamon": str(tmp_path)})
+    dreamon = next(s for s in settings(cfg) if s.method == "dreamon" and s.dataset == "rowiki")
     path = output_path(run_config(cfg, dreamon))
     path.parent.mkdir(parents=True)
     row = {"reference": " Ce faceţi?", "prediction": " ce faceti", "true_len": 4, "final_len": 3, "n_forward": 9}
     path.write_text(json.dumps(row) + "\n", encoding="utf-8")
-    path.with_name(path.stem + ".summary.json").write_text("{}", encoding="utf-8")
-    assert status(cfg, dreamon) == "done"
+    stripped = path.with_name(path.stem + ".stripped.summary.json")
+    stripped.write_text('{"rouge_l": 0.5}', encoding="utf-8")
+    summary = path.with_name(path.stem + ".summary.json")
+    summary.write_text("{}", encoding="utf-8")
+    os.utime(stripped, (0, 0))
     write_stripped(cfg, [dreamon])
-    stripped = json.loads(path.with_name(path.stem + ".stripped.summary.json").read_text())
-    assert stripped["strip_diacritics"] and stripped["rouge_l"] == 1.0
+    assert json.loads(stripped.read_text())["rouge_l"] == 1.0
