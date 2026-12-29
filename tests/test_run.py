@@ -25,3 +25,10 @@ def test_oracle_and_custom_names():
     assert output_path(oracle) == Path("results/laroseda/oracle/base_Loracle.jsonl")
     named = RunConfig(method="dreamon", dataset="roc", name="bias-1")
     assert output_path(named).name == "bias-1_L32.jsonl"
+
+
+def test_limited_runs_get_their_own_name():
+    small = RunConfig(method="fixed", dataset="rowiki", init_len="8", limit=100)
+    assert output_path(small).name == "base-n100_L8.jsonl"
+    dev = RunConfig(method="oracle", dataset="roc", split="dev", limit=5)
+    assert output_path(dev).name == "base-n5-dev_Loracle.jsonl"

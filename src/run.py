@@ -53,6 +53,8 @@ def run_name(cfg: RunConfig) -> str:
     else:
         ckpt = cfg.ckpt.resolve()
         name = ckpt.parent.name if ckpt.name.startswith("checkpoint") else ckpt.name
+    if cfg.limit is not None:
+        name += f"-n{cfg.limit}"
     if cfg.split != "test":
         name += f"-{cfg.split}"
     return name
