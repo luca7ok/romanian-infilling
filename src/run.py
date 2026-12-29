@@ -138,6 +138,7 @@ def main() -> None:
                 "true_len": true_len,
                 "final_len": result["final_len"],
                 "n_forward": result["n_forward"],
+                "ckpt": None if cfg.ckpt is None else str(cfg.ckpt),
                 "git_commit": commit,
                 "options": cfg.options,
             }
