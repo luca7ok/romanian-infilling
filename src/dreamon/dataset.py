@@ -17,11 +17,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import torch
-from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import Dataset
 from transformers import PreTrainedTokenizerBase
 
-IGNORE_INDEX = -100
+from src.infill_data import IGNORE_INDEX, InfillCollator
+
 DEFAULT_CONFIG = Path(__file__).parents[2] / "configs" / "dreamon.json"
 
 
@@ -165,18 +165,9 @@ class DreamOnDataset(Dataset):
         }
 
 
-@dataclass
-class DreamOnCollator:
-    pad_id: int
-
+class DreamOnCollator(InfillCollator):
     def __call__(self, items: list[dict[str, torch.Tensor]]) -> dict[str, torch.Tensor]:
-        ids = [item["input_ids"] for item in items]
-        labels = [item["labels"] for item in items]
-        ones = [torch.ones_like(x) for x in ids]
-        return {
-            "input_ids": pad_sequence(ids, True, self.pad_id),
-            "labels": pad_sequence(labels, True, IGNORE_INDEX),
-            "attention_mask": pad_sequence(ones, True, 0),
+        return super().__call__(items) | {
             "t": torch.stack([item["t"] for item in items]),
             "clean_len": torch.stack([item["clean_len"] for item in items]),
         }
