@@ -148,6 +148,7 @@ def sft_trainer(
 
 def main() -> None:
     cfg = parse_args()
+    commit = git_commit()
 
     import dllm
     import torch
@@ -194,7 +195,7 @@ def main() -> None:
     trainer.save_model(str(final))
     record = {
         "config": asdict(cfg),
-        "git_commit": git_commit(),
+        "git_commit": commit,
         "peak_gpu_gb": torch.cuda.max_memory_allocated() / 2**30,
         "metrics": metrics,
         "log": trainer.state.log_history,
