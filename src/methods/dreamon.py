@@ -18,6 +18,7 @@ class DreamOnConfig:
     temperature: float = 0.0
     top_p: float = 1.0
     expand_bias: float = 0.0
+    delete_bias: float = 0.0
     trace: bool = False
     seed: int = 42
 
@@ -47,6 +48,7 @@ def fill(
     top_p: float = 1.0,
     expand_id: int | None = None,
     expand_bias: float = 0.0,
+    delete_bias: float = 0.0,
     trace: bool = False,
 ) -> dict:
     if init_len < 1 or max_len < 1:
@@ -73,6 +75,7 @@ def fill(
         n_forward += 1
         logits[:, mask_id] = -torch.inf
         logits[:, expand_id] += expand_bias
+        logits[:, eos_id] += delete_bias
         if len(gap) >= max_len or expansions_left == 0:
             logits[:, expand_id] = -torch.inf
 
@@ -113,6 +116,7 @@ def parse_args() -> DreamOnConfig:
     parser.add_argument("--temperature", type=float, default=d.temperature)
     parser.add_argument("--top_p", type=float, default=d.top_p)
     parser.add_argument("--expand_bias", type=float, default=d.expand_bias)
+    parser.add_argument("--delete_bias", type=float, default=d.delete_bias)
     parser.add_argument("--trace", action="store_true")
     parser.add_argument("--seed", type=int, default=d.seed)
     return DreamOnConfig(**vars(parser.parse_args()))
@@ -140,6 +144,7 @@ def main() -> None:
         temperature=cfg.temperature,
         top_p=cfg.top_p,
         expand_bias=cfg.expand_bias,
+        delete_bias=cfg.delete_bias,
         trace=cfg.trace,
     )
     print(cfg.prefix + tokenizer.decode(result["middle_ids"]) + cfg.suffix)
