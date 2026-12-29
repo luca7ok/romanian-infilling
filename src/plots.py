@@ -7,7 +7,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 
 METHODS = {
     "fixed": ("Fixed", "#257de0"),
@@ -15,7 +14,8 @@ METHODS = {
     "dreamon": ("DreamOn", "#00b894"),
 }
 ORACLE_COLOR = "#666666"
-STYLES = {"base": ("-", "o"), "sft": ("--", "s"), "sft_adapt": (":", "^"), "dreamon": ("-", "D")}
+STYLES = {"base": ("-", "o"), "sft": ("--", "s"), "dreamon": ("-", "D")}
+GROUPS = ("Fixed", "CAL", "Oracle", "DreamOn")
 METRIC_NAMES = {
     "rouge_l": "ROUGE-L",
     "bleu2": "BLEU-2",
@@ -78,13 +78,6 @@ def draw_panel(ax, rows: list[dict], metric: str) -> list[int]:
     return sorted(lengths)
 
 
-def legend_columns(handles: dict) -> list[list[tuple]]:
-    columns = {}
-    for text, handle in handles.items():
-        columns.setdefault(text.split(" (")[0], []).append((handle, text))
-    return [columns[name] for name in ("Fixed", "CAL", "Oracle", "DreamOn") if name in columns]
-
-
 def plot_metric(cfg: PlotConfig, rows: list[dict], metric: str) -> list[Path]:
     fig, axes = plt.subplots(1, len(cfg.datasets), figsize=(3.4 * len(cfg.datasets), 3.4), squeeze=False)
     handles = {}
@@ -109,14 +102,13 @@ def plot_metric(cfg: PlotConfig, rows: list[dict], metric: str) -> list[Path]:
         for handle, text in zip(*ax.get_legend_handles_labels()):
             handles.setdefault(text, handle)
     axes[0][0].set_ylabel(METRIC_NAMES.get(metric, metric), color=INK, fontsize=9)
-    columns = legend_columns(handles)
-    rows = max((len(c) for c in columns), default=0)
-    if columns:
-        blank = Line2D([], [], alpha=0)
-        padded = [entry for c in columns for entry in c + [(blank, "")] * (rows - len(c))]
+    texts = sorted(handles, key=lambda text: (GROUPS.index(text.split(" (")[0]), text))
+    groups = len({text.split(" (")[0] for text in texts})
+    rows = -(-len(texts) // groups) if texts else 0
+    if texts:
         fig.legend(
-            [h for h, _ in padded], [t for _, t in padded], loc="upper center",
-            ncol=len(columns), frameon=False, fontsize=8, labelcolor=INK,
+            [handles[t] for t in texts], texts, loc="upper center",
+            ncol=groups, frameon=False, fontsize=8, labelcolor=INK,
         )
     fig.tight_layout(rect=(0, 0, 1, 0.97 - 0.055 * rows))
     cfg.output_dir.mkdir(parents=True, exist_ok=True)
