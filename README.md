@@ -40,6 +40,16 @@ python scripts/smoke_test.py
 python -m pytest -q
 ```
 
+## Run every experiment
+
+```bash
+python -m src.run_all --dry_run
+python -m src.run_all
+python -m src.plots
+```
+
+Finished settings are skipped, so you can stop and restart it. Results go to `results/all.csv` and `results/plots/`.
+
 ## Every time you start working
 
 ```bash
