@@ -36,7 +36,7 @@ python src/data_prep.py --datasets roc --roc_csv data/raw/roc/winter2017.csv
 ## 4. Check that it works
 
 ```bash
-python scripts/smoke_test.py
+python -m scripts.smoke_test
 python -m pytest -q
 ```
 
