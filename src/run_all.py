@@ -30,6 +30,9 @@ OPTIONS = {
     ("dreamon", "roc"): {"max_len": 64},
     ("dreamon", "rowiki"): {"max_len": 100, "expand_bias": -1.0},
     ("dreamon", "laroseda"): {"max_len": 64},
+    ("cal", "roc"): {"bias": "configs/bias_en.json", "max_len": 64, "dstep": 2},
+    ("cal", "rowiki"): {"bias": "configs/bias_ro.json", "max_len": 100, "dstep": 2},
+    ("cal", "laroseda"): {"bias": "configs/bias_ro.json", "max_len": 32, "dstep": 2},
 }
 
 
@@ -95,13 +98,17 @@ def finished(run: RunConfig) -> bool:
 
 
 def status(cfg: RunAllConfig, setting: Setting) -> str:
-    if finished(run_config(cfg, setting)):
+    run = run_config(cfg, setting)
+    if finished(run):
         return "done"
     module = ALIASES.get(setting.method, setting.method)
     if importlib.util.find_spec(f"src.methods.{module}") is None:
         return f"missing src/methods/{module}.py"
     if setting.ckpt is not None and not setting.ckpt.exists():
         return f"missing {setting.ckpt}"
+    bias = run.options.get("bias")
+    if bias is not None and not Path(bias).exists():
+        return f"missing {bias}"
     return "todo"
 
 

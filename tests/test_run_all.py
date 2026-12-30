@@ -24,6 +24,9 @@ def test_checkpoint_and_option_lookup():
     runs = {(s.method, s.dataset): run_config(cfg, s) for s in settings(cfg)}
     assert runs["dreamon", "rowiki"].options == {"max_len": 100, "expand_bias": -1.0}
     assert runs["dreamon", "roc"].options == {"max_len": 64}
+    assert runs["cal", "rowiki"].options == {"bias": "configs/bias_ro.json", "max_len": 100, "dstep": 2}
+    assert runs["cal", "roc"].options == {"bias": "configs/bias_en.json", "max_len": 64, "dstep": 2}
+    assert runs["cal", "laroseda"].options == {"bias": "configs/bias_ro.json", "max_len": 32, "dstep": 2}
     assert runs["fixed", "roc"].options == {}
 
 
@@ -47,6 +50,7 @@ def test_status_skips_finished_and_missing(tmp_path):
     dreamon = planned["dreamon", "dreamon", "rowiki", "8"]
     assert status(cfg, dreamon) == "todo"
     assert status(cfg, planned["fixed", "sft", "roc", "8"]).startswith("missing")
+    assert status(cfg, planned["cal", "base", "rowiki", "8"]) == "missing configs/bias_ro.json"
     run = run_config(cfg, dreamon)
     path = output_path(run)
     path.parent.mkdir(parents=True)
