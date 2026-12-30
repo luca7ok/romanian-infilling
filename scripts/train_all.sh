@@ -13,12 +13,12 @@ train() {
         return
     fi
     if [ -n "${DRY_RUN:-}" ]; then
-        echo "$PYTHON -m src.train_sft --output_dir checkpoints/$name --batch_size 8 $*"
+        echo "$PYTHON -m src.train_sft --output_dir checkpoints/$name $*"
         return
     fi
     mkdir -p "checkpoints/$name"
     echo "$(date +%H:%M) start $name"
-    if "$PYTHON" -m src.train_sft --output_dir "checkpoints/$name" --batch_size 8 "$@" \
+    if "$PYTHON" -m src.train_sft --output_dir "checkpoints/$name" "$@" \
         > "checkpoints/$name/train.log" 2>&1; then
         echo "$(date +%H:%M) done $name"
     else

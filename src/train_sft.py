@@ -24,12 +24,11 @@ class TrainConfig:
     static_prob: float = 0.4
     lora_r: int = 32
     lora_alpha: int = 64
-    modules_to_save: str | None = None
     max_length: int = 192
     learning_rate: float = 2e-4
     epochs: float = 1.0
     max_steps: int = -1
-    batch_size: int = 16
+    batch_size: int = 8
     grad_accum: int = 1
     train_limit: int | None = None
     eval_split: str = "dev"
@@ -69,7 +68,6 @@ def parse_args() -> TrainConfig:
     parser.add_argument("--static_prob", type=float, default=d.static_prob)
     parser.add_argument("--lora_r", type=int, default=d.lora_r)
     parser.add_argument("--lora_alpha", type=int, default=d.lora_alpha)
-    parser.add_argument("--modules_to_save", default=d.modules_to_save)
     parser.add_argument("--max_length", type=int, default=d.max_length)
     parser.add_argument("--learning_rate", type=float, default=d.learning_rate)
     parser.add_argument("--epochs", type=float, default=d.epochs)
@@ -163,7 +161,6 @@ def main() -> None:
             target_modules=PROJECTIONS,
             r=cfg.lora_r,
             lora_alpha=cfg.lora_alpha,
-            modules_to_save=cfg.modules_to_save,
         )
     )
     args = dllm.core.trainers.MDLMConfig(
@@ -204,8 +201,6 @@ def main() -> None:
         json.dumps(record, default=str, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(metrics | {"peak_gpu_gb": record["peak_gpu_gb"]}, indent=2))
-    if cfg.dreamon and metrics.get("eval_expand_predicted") == 0:
-        print("[expand] was never predicted: retry with --modules_to_save")
 
 
 if __name__ == "__main__":
