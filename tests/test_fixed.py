@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from src.methods.fixed import fill
+from src.methods.fixed import fill, fill_batch
 
 MASK, EOS, BOS, HE, AND, ATE, COOKED, PASTA, SOUP = range(9)
 PREFIX, SUFFIX = [HE], [AND, ATE]
@@ -25,10 +25,11 @@ class FakeModel:
 
     def __call__(self, x: torch.Tensor, attention_mask: torch.Tensor):
         self.canvases.append(x[0].tolist())
-        logits = torch.zeros(1, x.shape[1], 9)
+        logits = torch.zeros(x.shape[0], x.shape[1], 9)
         for position, scores in self.scores.items():
             for token, score in scores.items():
-                logits[0, len(PREFIX) + position, token] = score
+                if len(PREFIX) + position < x.shape[1]:
+                    logits[:, len(PREFIX) + position, token] = score
         return SimpleNamespace(logits=logits)
 
 
@@ -49,3 +50,11 @@ def test_mask_is_never_written_and_end_tokens_are_dropped():
 def test_init_len_must_be_positive():
     with pytest.raises(ValueError):
         fill(FakeModel({}), FakeTokenizer(), PREFIX, SUFFIX, 0)
+
+
+def test_a_batch_gives_the_same_answers_as_one_by_one():
+    scores = {0: {COOKED: 9}, 1: {PASTA: 5}, 2: {SOUP: 7}, 3: {EOS: 6}}
+    tokenizer = FakeTokenizer()
+    alone = [fill(FakeModel(scores), tokenizer, PREFIX, SUFFIX, n) for n in (3, 1, 4)]
+    batch = fill_batch(FakeModel(scores), tokenizer, [PREFIX] * 3, [SUFFIX, [AND], SUFFIX], [3, 1, 4])
+    assert batch == alone

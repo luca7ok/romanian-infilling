@@ -23,6 +23,7 @@ class RunConfig:
     results_dir: Path = Path("results")
     model: str = "dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1"
     options: dict[str, float | int | str] = field(default_factory=dict)
+    batch_size: int = 16
     seed: int = 42
 
 
@@ -86,6 +87,7 @@ def parse_args() -> RunConfig:
     parser.add_argument("--results_dir", type=Path, default=Path("results"))
     parser.add_argument("--model", default=RunConfig.model)
     parser.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE")
+    parser.add_argument("--batch_size", type=int, default=RunConfig.batch_size)
     parser.add_argument("--seed", type=int, default=42)
     args = vars(parser.parse_args())
     args["options"] = parse_options(args.pop("opt"))
@@ -124,30 +126,41 @@ def main() -> None:
     commit = git_commit()
     start = time.time()
     encode = lambda text: tokenizer.encode(text, add_special_tokens=False)
+    fill_batch = getattr(method, "fill_batch", None)
     with open(path, "w", encoding="utf-8") as handle:
-        for i, row in enumerate(rows):
-            prefix_ids, suffix_ids = encode(row["prefix"]), encode(row["suffix"])
-            true_len = len(encode(row["middle"]))
-            init_len = true_len if cfg.method == "oracle" else int(cfg.init_len)
+        for first in range(0, len(rows), cfg.batch_size):
+            batch = rows[first : first + cfg.batch_size]
+            prefixes = [encode(row["prefix"]) for row in batch]
+            suffixes = [encode(row["suffix"]) for row in batch]
+            true_lens = [len(encode(row["middle"])) for row in batch]
+            init_lens = true_lens if cfg.method == "oracle" else [int(cfg.init_len)] * len(batch)
             with torch.no_grad():
-                result = method.fill(
-                    model, tokenizer, prefix_ids, suffix_ids, init_len, **cfg.options
-                )
-            record = {
-                "id": row["id"],
-                "reference": row["middle"],
-                "prediction": tokenizer.decode(result["middle_ids"]),
-                "true_len": true_len,
-                "final_len": result["final_len"],
-                "n_forward": result["n_forward"],
-                "ckpt": None if cfg.ckpt is None else str(cfg.ckpt),
-                "git_commit": commit,
-                "options": cfg.options,
-            }
-            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                if fill_batch is not None:
+                    results = fill_batch(
+                        model, tokenizer, prefixes, suffixes, init_lens, **cfg.options
+                    )
+                else:
+                    results = [
+                        method.fill(model, tokenizer, p, s, n, **cfg.options)
+                        for p, s, n in zip(prefixes, suffixes, init_lens)
+                    ]
+            for row, true_len, result in zip(batch, true_lens, results):
+                record = {
+                    "id": row["id"],
+                    "reference": row["middle"],
+                    "prediction": tokenizer.decode(result["middle_ids"]),
+                    "true_len": true_len,
+                    "final_len": result["final_len"],
+                    "n_forward": result["n_forward"],
+                    "ckpt": None if cfg.ckpt is None else str(cfg.ckpt),
+                    "git_commit": commit,
+                    "options": cfg.options,
+                }
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             handle.flush()
-            if (i + 1) % 100 == 0:
-                print(f"{i + 1}/{len(rows)} {time.time() - start:.0f}s", flush=True)
+            done = first + len(batch)
+            if done // 100 > first // 100 or done == len(rows):
+                print(f"{done}/{len(rows)} {time.time() - start:.0f}s", flush=True)
     summary = write_summary(path)
     print(f"{path}\n{summary.read_text(encoding='utf-8')}")
 
