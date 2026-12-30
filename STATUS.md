@@ -66,7 +66,7 @@ What this shows:
 - **The base model is fine in English and bad in Romanian.** With no fine-tuning, fixed L = 8 scores 0.139 on roc and 0.018 on rowiki.
 - Knowing the true length still helps a lot (laroseda 0.208 against 0.153), so a good length method has room to gain.
 
-Plots: `results/plots/`. All numbers: `results/all.csv`. Results are not in git.
+Plots: `results/plots/`. All numbers: `results/all.csv`. Results and logs are in git, except roc predictions (ROCStories text must not be posted).
 
 **Still to run:** the rest of roc (10 settings, about 3.5 hours) and laroseda DreamOn L = 8 and 16 (about 2 hours). `python -m src.run_all --datasets roc laroseda` does both and skips what is done.
 

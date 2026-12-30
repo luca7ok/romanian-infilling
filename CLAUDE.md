@@ -71,4 +71,4 @@ true_len, final_len, n_forward) plus a `.summary.json` produced by `src/eval.py`
 - Seed everything (`--seed`, default 42). Log the git commit hash in every results file.
 - Small unit tests in `tests/` for data prep, metrics, the CAL search and the DreamOn edit rule (run on CPU).
 - Do not modify files in `third_party/`. Copy code from there into `src/` and keep the license header.
-- Do not commit data, checkpoints or results.
+- Do not commit data or checkpoints. Commit results and logs, but never anything with ROCStories text.
