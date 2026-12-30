@@ -1,0 +1,985 @@
+skip rowiki cal base L8: missing src/methods/cal.py
+skip rowiki cal base L16: missing src/methods/cal.py
+skip rowiki cal base L32: missing src/methods/cal.py
+skip rowiki cal sft L8: missing src/methods/cal.py
+skip rowiki cal sft L16: missing src/methods/cal.py
+skip rowiki cal sft L32: missing src/methods/cal.py
+skip laroseda cal base L2: missing src/methods/cal.py
+skip laroseda cal base L4: missing src/methods/cal.py
+skip laroseda cal base L8: missing src/methods/cal.py
+skip laroseda cal base L16: missing src/methods/cal.py
+skip laroseda cal sft L2: missing src/methods/cal.py
+skip laroseda cal sft L4: missing src/methods/cal.py
+skip laroseda cal sft L8: missing src/methods/cal.py
+skip laroseda cal sft L16: missing src/methods/cal.py
+skip roc cal base L8: missing src/methods/cal.py
+skip roc cal base L16: missing src/methods/cal.py
+skip roc cal base L32: missing src/methods/cal.py
+skip roc cal sft L8: missing src/methods/cal.py
+skip roc cal sft L16: missing src/methods/cal.py
+skip roc cal sft L32: missing src/methods/cal.py
+36 to run, 20 skipped
+[1/36] results/rowiki/fixed/base_L8.jsonl
+100/2000 14s
+200/2000 27s
+300/2000 40s
+400/2000 53s
+500/2000 67s
+600/2000 80s
+700/2000 94s
+800/2000 107s
+900/2000 120s
+1000/2000 133s
+1100/2000 146s
+1200/2000 159s
+1300/2000 173s
+1400/2000 186s
+1500/2000 199s
+1600/2000 212s
+1700/2000 225s
+1800/2000 238s
+1900/2000 252s
+2000/2000 265s
+results/rowiki/fixed/base_L8.jsonl
+{
+  "dataset": "rowiki",
+  "method": "fixed",
+  "checkpoint": "base",
+  "init_len": 8,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.0002562929314676122,
+  "rouge_l": 0.018069728542346675,
+  "length_error": 30.66,
+  "exact_length": 0.0025,
+  "n_forward": 8.0,
+  "git_commit": "a8f75e9b230dab6cacd43c7a94aecd1bc7d8175b"
+}
+
+[2/36] results/rowiki/fixed/base_L16.jsonl
+100/2000 28s
+200/2000 55s
+300/2000 82s
+400/2000 108s
+500/2000 135s
+600/2000 162s
+700/2000 189s
+800/2000 216s
+900/2000 243s
+1000/2000 270s
+1100/2000 298s
+1200/2000 324s
+1300/2000 351s
+1400/2000 379s
+1500/2000 405s
+1600/2000 432s
+1700/2000 459s
+1800/2000 486s
+1900/2000 513s
+2000/2000 540s
+results/rowiki/fixed/base_L16.jsonl
+{
+  "dataset": "rowiki",
+  "method": "fixed",
+  "checkpoint": "base",
+  "init_len": 16,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.0012565506220813755,
+  "rouge_l": 0.03162871630017636,
+  "length_error": 23.03,
+  "exact_length": 0.0155,
+  "n_forward": 16.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[3/36] results/rowiki/fixed/base_L32.jsonl
+100/2000 58s
+200/2000 118s
+300/2000 174s
+400/2000 231s
+500/2000 289s
+600/2000 346s
+700/2000 403s
+800/2000 460s
+900/2000 518s
+1000/2000 575s
+1100/2000 634s
+1200/2000 691s
+1300/2000 748s
+1400/2000 807s
+1500/2000 863s
+1600/2000 921s
+1700/2000 978s
+1800/2000 1035s
+1900/2000 1094s
+2000/2000 1150s
+results/rowiki/fixed/base_L32.jsonl
+{
+  "dataset": "rowiki",
+  "method": "fixed",
+  "checkpoint": "base",
+  "init_len": 32,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.004524858810111167,
+  "rouge_l": 0.03797916227563507,
+  "length_error": 13.931,
+  "exact_length": 0.0275,
+  "n_forward": 32.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[4/36] results/rowiki/fixed/sft_L8.jsonl
+100/2000 13s
+200/2000 27s
+300/2000 40s
+400/2000 53s
+500/2000 66s
+600/2000 79s
+700/2000 92s
+800/2000 105s
+900/2000 119s
+1000/2000 132s
+1100/2000 145s
+1200/2000 158s
+1300/2000 171s
+1400/2000 185s
+1500/2000 197s
+1600/2000 211s
+1700/2000 224s
+1800/2000 236s
+1900/2000 250s
+2000/2000 263s
+results/rowiki/fixed/sft_L8.jsonl
+{
+  "dataset": "rowiki",
+  "method": "fixed",
+  "checkpoint": "sft",
+  "init_len": 8,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.007483072972896562,
+  "rouge_l": 0.10009869117681644,
+  "length_error": 30.66,
+  "exact_length": 0.0025,
+  "n_forward": 8.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[5/36] results/rowiki/fixed/sft_L16.jsonl
+100/2000 28s
+200/2000 55s
+300/2000 82s
+400/2000 108s
+500/2000 135s
+600/2000 162s
+700/2000 189s
+800/2000 216s
+900/2000 243s
+1000/2000 270s
+1100/2000 297s
+1200/2000 324s
+1300/2000 351s
+1400/2000 379s
+1500/2000 405s
+1600/2000 432s
+1700/2000 459s
+1800/2000 485s
+1900/2000 513s
+2000/2000 539s
+results/rowiki/fixed/sft_L16.jsonl
+{
+  "dataset": "rowiki",
+  "method": "fixed",
+  "checkpoint": "sft",
+  "init_len": 16,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.019924371961349895,
+  "rouge_l": 0.12701795427265675,
+  "length_error": 23.03,
+  "exact_length": 0.0155,
+  "n_forward": 16.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[6/36] results/rowiki/fixed/sft_L32.jsonl
+100/2000 58s
+200/2000 117s
+300/2000 174s
+400/2000 231s
+500/2000 289s
+600/2000 345s
+700/2000 403s
+800/2000 460s
+900/2000 518s
+1000/2000 575s
+1100/2000 634s
+1200/2000 691s
+1300/2000 748s
+1400/2000 807s
+1500/2000 863s
+1600/2000 921s
+1700/2000 978s
+1800/2000 1035s
+1900/2000 1094s
+2000/2000 1150s
+results/rowiki/fixed/sft_L32.jsonl
+{
+  "dataset": "rowiki",
+  "method": "fixed",
+  "checkpoint": "sft",
+  "init_len": 32,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.03260408536056397,
+  "rouge_l": 0.13495444035719834,
+  "length_error": 13.931,
+  "exact_length": 0.0275,
+  "n_forward": 32.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[7/36] results/rowiki/oracle/base_Loracle.jsonl
+100/2000 82s
+200/2000 147s
+300/2000 222s
+400/2000 293s
+500/2000 365s
+600/2000 441s
+700/2000 515s
+800/2000 591s
+900/2000 667s
+1000/2000 738s
+1100/2000 806s
+1200/2000 883s
+1300/2000 953s
+1400/2000 1019s
+1500/2000 1086s
+1600/2000 1156s
+1700/2000 1226s
+1800/2000 1303s
+1900/2000 1383s
+2000/2000 1466s
+results/rowiki/oracle/base_Loracle.jsonl
+{
+  "dataset": "rowiki",
+  "method": "oracle",
+  "checkpoint": "base",
+  "init_len": "oracle",
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.004798516452911063,
+  "rouge_l": 0.036872024234613304,
+  "length_error": 0.0,
+  "exact_length": 1.0,
+  "n_forward": 38.657,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[8/36] results/rowiki/oracle/sft_Loracle.jsonl
+100/2000 81s
+200/2000 147s
+300/2000 222s
+400/2000 293s
+500/2000 365s
+600/2000 441s
+700/2000 515s
+800/2000 591s
+900/2000 667s
+1000/2000 738s
+1100/2000 806s
+1200/2000 884s
+1300/2000 953s
+1400/2000 1020s
+1500/2000 1087s
+1600/2000 1156s
+1700/2000 1226s
+1800/2000 1304s
+1900/2000 1383s
+2000/2000 1466s
+results/rowiki/oracle/sft_Loracle.jsonl
+{
+  "dataset": "rowiki",
+  "method": "oracle",
+  "checkpoint": "sft",
+  "init_len": "oracle",
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.03775030535267242,
+  "rouge_l": 0.1395715620459155,
+  "length_error": 0.0,
+  "exact_length": 1.0,
+  "n_forward": 38.657,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[9/36] results/rowiki/dreamon/dreamon_L8.jsonl
+100/2000 19s
+200/2000 37s
+300/2000 55s
+400/2000 75s
+500/2000 99s
+600/2000 121s
+700/2000 136s
+800/2000 162s
+900/2000 187s
+1000/2000 204s
+1100/2000 234s
+1200/2000 255s
+1300/2000 275s
+1400/2000 299s
+1500/2000 316s
+1600/2000 333s
+1700/2000 349s
+1800/2000 374s
+1900/2000 396s
+2000/2000 418s
+results/rowiki/dreamon/dreamon_L8.jsonl
+{
+  "dataset": "rowiki",
+  "method": "dreamon",
+  "checkpoint": "dreamon",
+  "init_len": 8,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.0038311091159554103,
+  "rouge_l": 0.029069398965903093,
+  "length_error": 35.948,
+  "exact_length": 0.0015,
+  "n_forward": 11.1295,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[10/36] results/rowiki/dreamon/dreamon_L16.jsonl
+100/2000 32s
+200/2000 82s
+300/2000 133s
+400/2000 168s
+500/2000 221s
+600/2000 269s
+700/2000 319s
+800/2000 363s
+900/2000 402s
+1000/2000 453s
+1100/2000 505s
+1200/2000 540s
+1300/2000 593s
+1400/2000 642s
+1500/2000 674s
+1600/2000 714s
+1700/2000 749s
+1800/2000 795s
+1900/2000 838s
+2000/2000 885s
+results/rowiki/dreamon/dreamon_L16.jsonl
+{
+  "dataset": "rowiki",
+  "method": "dreamon",
+  "checkpoint": "dreamon",
+  "init_len": 16,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.013270891695247419,
+  "rouge_l": 0.08011886025027852,
+  "length_error": 28.3905,
+  "exact_length": 0.0095,
+  "n_forward": 25.3925,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[11/36] results/rowiki/dreamon/dreamon_L32.jsonl
+100/2000 132s
+200/2000 271s
+300/2000 431s
+400/2000 584s
+500/2000 710s
+600/2000 872s
+700/2000 1016s
+800/2000 1146s
+900/2000 1287s
+1000/2000 1445s
+1100/2000 1590s
+1200/2000 1716s
+1300/2000 1842s
+1400/2000 1978s
+1500/2000 2094s
+1600/2000 2200s
+1700/2000 2318s
+1800/2000 2437s
+1900/2000 2577s
+2000/2000 2689s
+results/rowiki/dreamon/dreamon_L32.jsonl
+{
+  "dataset": "rowiki",
+  "method": "dreamon",
+  "checkpoint": "dreamon",
+  "init_len": 32,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.027383720898008338,
+  "rouge_l": 0.1254219036186728,
+  "length_error": 17.344,
+  "exact_length": 0.026,
+  "n_forward": 75.9555,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[12/36] results/laroseda/fixed/base_L2.jsonl
+100/2977 4s
+200/2977 7s
+300/2977 10s
+400/2977 13s
+500/2977 16s
+600/2977 19s
+700/2977 23s
+800/2977 26s
+900/2977 29s
+1000/2977 32s
+1100/2977 35s
+1200/2977 38s
+1300/2977 41s
+1400/2977 45s
+1500/2977 48s
+1600/2977 51s
+1700/2977 54s
+1800/2977 57s
+1900/2977 61s
+2000/2977 64s
+2100/2977 67s
+2200/2977 70s
+2300/2977 73s
+2400/2977 76s
+2500/2977 79s
+2600/2977 83s
+2700/2977 86s
+2800/2977 89s
+2900/2977 92s
+results/laroseda/fixed/base_L2.jsonl
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "base",
+  "init_len": 2,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.0011756802149815251,
+  "rouge_l": 0.010213764513395014,
+  "length_error": 8.295935505542493,
+  "exact_length": 0.0705408128988915,
+  "n_forward": 2.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[13/36] results/laroseda/fixed/base_L4.jsonl
+100/2977 7s
+200/2977 13s
+300/2977 20s
+400/2977 26s
+500/2977 32s
+600/2977 38s
+700/2977 44s
+800/2977 51s
+900/2977 57s
+1000/2977 63s
+1100/2977 69s
+1200/2977 75s
+1300/2977 82s
+1400/2977 88s
+1500/2977 95s
+1600/2977 101s
+1700/2977 107s
+1800/2977 113s
+1900/2977 120s
+2000/2977 126s
+2100/2977 132s
+2200/2977 138s
+2300/2977 144s
+2400/2977 151s
+2500/2977 157s
+2600/2977 163s
+2700/2977 169s
+2800/2977 175s
+2900/2977 182s
+results/laroseda/fixed/base_L4.jsonl
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "base",
+  "init_len": 4,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.0019083617926833895,
+  "rouge_l": 0.014349982119548797,
+  "length_error": 6.929459187101108,
+  "exact_length": 0.06785354383607659,
+  "n_forward": 4.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[14/36] results/laroseda/fixed/base_L8.jsonl
+100/2977 13s
+200/2977 27s
+300/2977 39s
+400/2977 52s
+500/2977 64s
+600/2977 77s
+700/2977 89s
+800/2977 102s
+900/2977 115s
+1000/2977 127s
+1100/2977 139s
+1200/2977 151s
+1300/2977 164s
+1400/2977 177s
+1500/2977 190s
+1600/2977 203s
+1700/2977 216s
+1800/2977 228s
+1900/2977 241s
+2000/2977 253s
+2100/2977 265s
+2200/2977 277s
+2300/2977 290s
+2400/2977 303s
+2500/2977 315s
+2600/2977 328s
+2700/2977 340s
+2800/2977 352s
+2900/2977 365s
+results/laroseda/fixed/base_L8.jsonl
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "base",
+  "init_len": 8,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.0020627545160256874,
+  "rouge_l": 0.017971777122219472,
+  "length_error": 5.621430970775949,
+  "exact_length": 0.05273765535774269,
+  "n_forward": 8.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[15/36] results/laroseda/fixed/base_L16.jsonl
+100/2977 26s
+200/2977 53s
+300/2977 79s
+400/2977 104s
+500/2977 129s
+600/2977 155s
+700/2977 180s
+800/2977 206s
+900/2977 231s
+1000/2977 256s
+1100/2977 280s
+1200/2977 305s
+1300/2977 330s
+1400/2977 358s
+1500/2977 385s
+1600/2977 409s
+1700/2977 436s
+1800/2977 460s
+1900/2977 487s
+2000/2977 511s
+2100/2977 535s
+2200/2977 560s
+2300/2977 586s
+2400/2977 612s
+2500/2977 638s
+2600/2977 664s
+2700/2977 689s
+2800/2977 713s
+2900/2977 739s
+results/laroseda/fixed/base_L16.jsonl
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "base",
+  "init_len": 16,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.0020474561975272385,
+  "rouge_l": 0.0162659193793532,
+  "length_error": 7.548874706079946,
+  "exact_length": 0.03426268055089016,
+  "n_forward": 16.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[16/36] results/laroseda/fixed/sft_L2.jsonl
+100/2977 3s
+200/2977 7s
+300/2977 10s
+400/2977 13s
+500/2977 16s
+600/2977 19s
+700/2977 23s
+800/2977 26s
+900/2977 29s
+1000/2977 32s
+1100/2977 35s
+1200/2977 38s
+1300/2977 41s
+1400/2977 45s
+1500/2977 48s
+1600/2977 51s
+1700/2977 54s
+1800/2977 57s
+1900/2977 61s
+2000/2977 64s
+2100/2977 67s
+2200/2977 70s
+2300/2977 73s
+2400/2977 76s
+2500/2977 79s
+2600/2977 82s
+2700/2977 86s
+2800/2977 89s
+2900/2977 92s
+results/laroseda/fixed/sft_L2.jsonl
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "sft",
+  "init_len": 2,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.037788875148536155,
+  "rouge_l": 0.11976454292544315,
+  "length_error": 8.295935505542493,
+  "exact_length": 0.0705408128988915,
+  "n_forward": 2.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[17/36] results/laroseda/fixed/sft_L4.jsonl
+100/2977 7s
+200/2977 13s
+300/2977 20s
+400/2977 26s
+500/2977 32s
+600/2977 38s
+700/2977 45s
+800/2977 51s
+900/2977 57s
+1000/2977 63s
+1100/2977 69s
+1200/2977 75s
+1300/2977 82s
+1400/2977 89s
+1500/2977 95s
+1600/2977 101s
+1700/2977 108s
+1800/2977 114s
+1900/2977 120s
+2000/2977 126s
+2100/2977 132s
+2200/2977 139s
+2300/2977 145s
+2400/2977 151s
+2500/2977 158s
+2600/2977 164s
+2700/2977 170s
+2800/2977 176s
+2900/2977 183s
+results/laroseda/fixed/sft_L4.jsonl
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "sft",
+  "init_len": 4,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.03557983610702858,
+  "rouge_l": 0.15234009438696353,
+  "length_error": 6.929459187101108,
+  "exact_length": 0.06785354383607659,
+  "n_forward": 4.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[18/36] results/laroseda/fixed/sft_L8.jsonl
+100/2977 13s
+200/2977 26s
+300/2977 39s
+400/2977 51s
+500/2977 63s
+600/2977 76s
+700/2977 89s
+800/2977 102s
+900/2977 114s
+1000/2977 126s
+1100/2977 138s
+1200/2977 150s
+1300/2977 162s
+1400/2977 176s
+1500/2977 189s
+1600/2977 201s
+1700/2977 214s
+1800/2977 226s
+1900/2977 239s
+2000/2977 251s
+2100/2977 263s
+2200/2977 275s
+2300/2977 288s
+2400/2977 301s
+2500/2977 313s
+2600/2977 326s
+2700/2977 338s
+2800/2977 350s
+2900/2977 363s
+results/laroseda/fixed/sft_L8.jsonl
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "sft",
+  "init_len": 8,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.03254049216585575,
+  "rouge_l": 0.15342021413008372,
+  "length_error": 5.621430970775949,
+  "exact_length": 0.05273765535774269,
+  "n_forward": 8.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[19/36] results/laroseda/fixed/sft_L16.jsonl
+100/2977 26s
+200/2977 53s
+300/2977 78s
+400/2977 104s
+500/2977 128s
+600/2977 154s
+700/2977 180s
+800/2977 206s
+900/2977 230s
+1000/2977 255s
+1100/2977 279s
+1200/2977 304s
+1300/2977 329s
+1400/2977 356s
+1500/2977 383s
+1600/2977 408s
+1700/2977 434s
+1800/2977 458s
+1900/2977 484s
+2000/2977 509s
+2100/2977 533s
+2200/2977 557s
+2300/2977 584s
+2400/2977 610s
+2500/2977 635s
+2600/2977 660s
+2700/2977 686s
+2800/2977 710s
+2900/2977 735s
+results/laroseda/fixed/sft_L16.jsonl
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "sft",
+  "init_len": 16,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.026766068503609797,
+  "rouge_l": 0.1282763849479753,
+  "length_error": 7.548874706079946,
+  "exact_length": 0.03426268055089016,
+  "n_forward": 16.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[20/36] results/laroseda/oracle/base_Loracle.jsonl
+100/2977 17s
+200/2977 37s
+300/2977 54s
+400/2977 70s
+500/2977 85s
+600/2977 102s
+700/2977 120s
+800/2977 137s
+900/2977 153s
+1000/2977 169s
+1100/2977 184s
+1200/2977 198s
+1300/2977 215s
+1400/2977 234s
+1500/2977 253s
+1600/2977 270s
+1700/2977 285s
+1800/2977 300s
+1900/2977 316s
+2000/2977 333s
+2100/2977 349s
+2200/2977 365s
+2300/2977 381s
+2400/2977 397s
+2500/2977 413s
+2600/2977 429s
+2700/2977 446s
+2800/2977 461s
+2900/2977 477s
+results/laroseda/oracle/base_Loracle.jsonl
+{
+  "dataset": "laroseda",
+  "method": "oracle",
+  "checkpoint": "base",
+  "init_len": "oracle",
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.004250070647876065,
+  "rouge_l": 0.018383854923095078,
+  "length_error": 0.0,
+  "exact_length": 1.0,
+  "n_forward": 10.179711118575748,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[21/36] results/laroseda/oracle/sft_Loracle.jsonl
+100/2977 17s
+200/2977 36s
+300/2977 54s
+400/2977 69s
+500/2977 85s
+600/2977 101s
+700/2977 119s
+800/2977 136s
+900/2977 152s
+1000/2977 168s
+1100/2977 184s
+1200/2977 198s
+1300/2977 215s
+1400/2977 234s
+1500/2977 252s
+1600/2977 270s
+1700/2977 285s
+1800/2977 300s
+1900/2977 316s
+2000/2977 333s
+2100/2977 349s
+2200/2977 364s
+2300/2977 381s
+2400/2977 397s
+2500/2977 413s
+2600/2977 429s
+2700/2977 446s
+2800/2977 461s
+2900/2977 477s
+results/laroseda/oracle/sft_Loracle.jsonl
+{
+  "dataset": "laroseda",
+  "method": "oracle",
+  "checkpoint": "sft",
+  "init_len": "oracle",
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.10010905525252266,
+  "rouge_l": 0.20773529719216818,
+  "length_error": 0.0,
+  "exact_length": 1.0,
+  "n_forward": 10.179711118575748,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[22/36] results/laroseda/dreamon/dreamon_L2.jsonl
+100/2977 120s
+200/2977 240s
+300/2977 343s
+400/2977 469s
+500/2977 575s
+600/2977 696s
+700/2977 822s
+800/2977 932s
+900/2977 1043s
+1000/2977 1159s
+1100/2977 1265s
+1200/2977 1365s
+1300/2977 1469s
+1400/2977 1598s
+1500/2977 1712s
+1600/2977 1844s
+1700/2977 1960s
+1800/2977 2080s
+1900/2977 2188s
+2000/2977 2302s
+2100/2977 2410s
+2200/2977 2521s
+2300/2977 2635s
+2400/2977 2759s
+2500/2977 2869s
+2600/2977 2974s
+2700/2977 3083s
+2800/2977 3202s
+2900/2977 3318s
+results/laroseda/dreamon/dreamon_L2.jsonl
+{
+  "dataset": "laroseda",
+  "method": "dreamon",
+  "checkpoint": "dreamon",
+  "init_len": 2,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.03365371169101099,
+  "rouge_l": 0.10477025773465141,
+  "length_error": 8.608330534094726,
+  "exact_length": 0.07255626469600268,
+  "n_forward": 75.64360094054418,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[23/36] results/laroseda/dreamon/dreamon_L4.jsonl
+100/2977 133s
+200/2977 262s
+300/2977 369s
+400/2977 500s
+500/2977 614s
+600/2977 742s
+700/2977 876s
+800/2977 995s
+900/2977 1106s
+1000/2977 1234s
+1100/2977 1354s
+1200/2977 1464s
+1300/2977 1576s
+1400/2977 1713s
+1500/2977 1839s
+1600/2977 1978s
+1700/2977 2110s
+1800/2977 2238s
+1900/2977 2354s
+2000/2977 2478s
+2100/2977 2589s
+2200/2977 2709s
+2300/2977 2833s
+2400/2977 2961s
+2500/2977 3079s
+2600/2977 3194s
+2700/2977 3318s
+2800/2977 3444s
+2900/2977 3568s
+results/laroseda/dreamon/dreamon_L4.jsonl
+{
+  "dataset": "laroseda",
+  "method": "dreamon",
+  "checkpoint": "dreamon",
+  "init_len": 4,
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.036000251964188275,
+  "rouge_l": 0.10811331167641311,
+  "length_error": 8.54249244205576,
+  "exact_length": 0.0762512596573732,
+  "n_forward": 82.08599261001008,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[24/36] results/laroseda/dreamon/dreamon_L8.jsonl
+100/2977 218s
+200/2977 450s
+300/2977 653s
+400/2977 905s

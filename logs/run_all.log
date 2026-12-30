@@ -1,0 +1,77 @@
+skip roc cal base L8: missing src/methods/cal.py
+skip roc cal base L16: missing src/methods/cal.py
+skip roc cal base L32: missing src/methods/cal.py
+skip roc cal sft L8: missing src/methods/cal.py
+skip roc cal sft L16: missing src/methods/cal.py
+skip roc cal sft L32: missing src/methods/cal.py
+skip laroseda fixed base L2: done
+skip laroseda fixed base L4: done
+skip laroseda fixed base L8: done
+skip laroseda fixed base L16: done
+skip laroseda fixed sft L2: done
+skip laroseda fixed sft L4: done
+skip laroseda fixed sft L8: done
+skip laroseda fixed sft L16: done
+skip laroseda oracle base Loracle: done
+skip laroseda oracle sft Loracle: done
+skip laroseda cal base L2: missing src/methods/cal.py
+skip laroseda cal base L4: missing src/methods/cal.py
+skip laroseda cal base L8: missing src/methods/cal.py
+skip laroseda cal base L16: missing src/methods/cal.py
+skip laroseda cal sft L2: missing src/methods/cal.py
+skip laroseda cal sft L4: missing src/methods/cal.py
+skip laroseda cal sft L8: missing src/methods/cal.py
+skip laroseda cal sft L16: missing src/methods/cal.py
+skip laroseda dreamon dreamon L2: done
+skip laroseda dreamon dreamon L4: done
+13 to run, 26 skipped
+[1/13] results/roc/fixed/base_L8.jsonl
+100/2000 20s
+200/2000 39s
+300/2000 57s
+400/2000 74s
+500/2000 93s
+600/2000 112s
+700/2000 131s
+800/2000 152s
+900/2000 172s
+1000/2000 190s
+1100/2000 208s
+1200/2000 225s
+1300/2000 244s
+1400/2000 264s
+1500/2000 286s
+1600/2000 305s
+1700/2000 323s
+1800/2000 342s
+1900/2000 362s
+2000/2000 383s
+results/roc/fixed/base_L8.jsonl
+{
+  "dataset": "roc",
+  "method": "fixed",
+  "checkpoint": "base",
+  "init_len": 8,
+  "strip_diacritics": false,
+  "n_examples": 2000,
+  "bleu2": 0.02305124127589447,
+  "rouge_l": 0.13883019849480174,
+  "length_error": 2.879,
+  "exact_length": 0.1155,
+  "n_forward": 8.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
+
+[2/13] results/roc/fixed/base_L16.jsonl
+100/2000 47s
+200/2000 86s
+300/2000 128s
+400/2000 168s
+500/2000 209s
+600/2000 249s
+700/2000 289s
+800/2000 333s
+900/2000 370s
+1000/2000 411s
+1100/2000 455s
+1200/2000 500s
