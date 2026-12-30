@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering
+\caption{Main automatic evaluation results.}
+\label{tab:main}
+\begin{tabular}{llllrrrrr}
+\toprule
+Dataset & Method & Ckpt & $L_{\text{init}}$ & BLEU-2 & ROUGE-L & Len err & Exact & Fwds \\
+\midrule
+laroseda & dreamon & dreamon & 2 & 0.034 & 0.105 & 8.61 & 7.3\% & 75.6 \\
+laroseda & dreamon & dreamon & 4 & 0.036 & 0.108 & 8.54 & 7.6\% & 82.1 \\
+laroseda & fixed & base & 2 & 0.001 & 0.010 & 8.30 & 7.1\% & 2.0 \\
+laroseda & fixed & base & 4 & 0.002 & 0.014 & 6.93 & 6.8\% & 4.0 \\
+laroseda & fixed & base & 8 & 0.002 & 0.018 & 5.62 & 5.3\% & 8.0 \\
+laroseda & fixed & base & 16 & 0.002 & 0.016 & 7.55 & 3.4\% & 16.0 \\
+laroseda & fixed & sft & 2 & 0.038 & 0.120 & 8.30 & 7.1\% & 2.0 \\
+laroseda & fixed & sft & 4 & 0.036 & 0.152 & 6.93 & 6.8\% & 4.0 \\
+laroseda & fixed & sft & 8 & 0.033 & 0.153 & 5.62 & 5.3\% & 8.0 \\
+laroseda & fixed & sft & 16 & 0.027 & 0.128 & 7.55 & 3.4\% & 16.0 \\
+laroseda & oracle & base & oracle & 0.004 & 0.018 & 0.00 & 100.0\% & 10.2 \\
+laroseda & oracle & sft & oracle & 0.100 & 0.208 & 0.00 & 100.0\% & 10.2 \\
+roc & fixed & base & 8 & 0.023 & 0.139 & 2.88 & 11.6\% & 8.0 \\
+rowiki & dreamon & dreamon & 8 & 0.004 & 0.029 & 35.95 & 0.1\% & 11.1 \\
+rowiki & dreamon & dreamon & 16 & 0.013 & 0.080 & 28.39 & 0.9\% & 25.4 \\
+rowiki & dreamon & dreamon & 32 & 0.027 & 0.125 & 17.34 & 2.6\% & 76.0 \\
+rowiki & fixed & base & 8 & 0.000 & 0.018 & 30.66 & 0.2\% & 8.0 \\
+rowiki & fixed & base & 16 & 0.001 & 0.032 & 23.03 & 1.6\% & 16.0 \\
+rowiki & fixed & base & 32 & 0.005 & 0.038 & 13.93 & 2.8\% & 32.0 \\
+rowiki & fixed & sft & 8 & 0.007 & 0.100 & 30.66 & 0.2\% & 8.0 \\
+rowiki & fixed & sft & 16 & 0.020 & 0.127 & 23.03 & 1.6\% & 16.0 \\
+rowiki & fixed & sft & 32 & 0.033 & 0.135 & 13.93 & 2.8\% & 32.0 \\
+rowiki & oracle & base & oracle & 0.005 & 0.037 & 0.00 & 100.0\% & 38.7 \\
+rowiki & oracle & sft & oracle & 0.038 & 0.140 & 0.00 & 100.0\% & 38.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
