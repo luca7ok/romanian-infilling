@@ -1,0 +1,14 @@
+{
+  "dataset": "laroseda",
+  "method": "oracle",
+  "checkpoint": "sft",
+  "init_len": "oracle",
+  "strip_diacritics": false,
+  "n_examples": 2977,
+  "bleu2": 0.10010905525252266,
+  "rouge_l": 0.20773529719216818,
+  "length_error": 0.0,
+  "exact_length": 1.0,
+  "n_forward": 10.179711118575748,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}

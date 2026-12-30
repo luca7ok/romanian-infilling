@@ -1,0 +1,14 @@
+{
+  "dataset": "laroseda",
+  "method": "dreamon",
+  "checkpoint": "dreamon",
+  "init_len": 4,
+  "strip_diacritics": true,
+  "n_examples": 2977,
+  "bleu2": 0.036000251964188275,
+  "rouge_l": 0.10811331167641311,
+  "length_error": 8.54249244205576,
+  "exact_length": 0.0762512596573732,
+  "n_forward": 82.08599261001008,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}

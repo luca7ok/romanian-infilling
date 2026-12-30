@@ -1,0 +1,14 @@
+{
+  "dataset": "rowiki",
+  "method": "dreamon",
+  "checkpoint": "dreamon",
+  "init_len": 16,
+  "strip_diacritics": true,
+  "n_examples": 2000,
+  "bleu2": 0.013330411595204558,
+  "rouge_l": 0.0806476031972876,
+  "length_error": 28.3905,
+  "exact_length": 0.0095,
+  "n_forward": 25.3925,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}

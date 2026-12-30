@@ -1,0 +1,14 @@
+{
+  "dataset": "laroseda",
+  "method": "fixed",
+  "checkpoint": "sft",
+  "init_len": 4,
+  "strip_diacritics": true,
+  "n_examples": 2977,
+  "bleu2": 0.03557983610702858,
+  "rouge_l": 0.15234009438696353,
+  "length_error": 6.929459187101108,
+  "exact_length": 0.06785354383607659,
+  "n_forward": 4.0,
+  "git_commit": "c53c38d9bea9a5c9c8d5712127cf7075495d0f84"
+}
