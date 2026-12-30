@@ -50,6 +50,7 @@ python -m src.plots
 ```
 
 Trained models and finished settings are skipped, so you can stop and restart both. Results go to `results/all.csv` and `results/plots/`.
+Training takes about 3.5 hours and `run_all` about 7. If your computer sleeps when idle, start them with `systemd-inhibit --what=idle:sleep` in front.
 
 ## Every time you start working
 
