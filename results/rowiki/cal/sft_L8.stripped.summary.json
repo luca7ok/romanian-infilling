@@ -1,0 +1,14 @@
+{
+  "dataset": "rowiki",
+  "method": "cal",
+  "checkpoint": "sft",
+  "init_len": 8,
+  "strip_diacritics": true,
+  "n_examples": 2000,
+  "bleu2": 0.00268244799323752,
+  "rouge_l": 0.03577633452581354,
+  "length_error": 35.29,
+  "exact_length": 0.0005,
+  "n_forward": 12.734,
+  "git_commit": "ca2040194be6ba39530a2930ba78cee2449c43e5"
+}

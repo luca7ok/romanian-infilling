@@ -6,6 +6,14 @@
 \toprule
 Dataset & Method & Ckpt & $L_{\text{init}}$ & ROUGE-L & ROUGE-L (strip) & BLEU-2 & BLEU-2 (strip) \\
 \midrule
+laroseda & cal & base & 16 & 0.015 & 0.015 & 0.001 & 0.001 \\
+laroseda & cal & base & 2 & 0.015 & 0.015 & 0.003 & 0.003 \\
+laroseda & cal & base & 4 & 0.014 & 0.014 & 0.002 & 0.002 \\
+laroseda & cal & base & 8 & 0.016 & 0.016 & 0.002 & 0.002 \\
+laroseda & cal & sft & 16 & 0.153 & 0.153 & 0.044 & 0.044 \\
+laroseda & cal & sft & 2 & 0.152 & 0.152 & 0.054 & 0.054 \\
+laroseda & cal & sft & 4 & 0.158 & 0.158 & 0.055 & 0.055 \\
+laroseda & cal & sft & 8 & 0.162 & 0.162 & 0.052 & 0.052 \\
 laroseda & dreamon & dreamon & 2 & 0.105 & 0.105 & 0.034 & 0.034 \\
 laroseda & dreamon & dreamon & 4 & 0.108 & 0.108 & 0.036 & 0.036 \\
 laroseda & fixed & base & 16 & 0.016 & 0.016 & 0.002 & 0.002 \\
@@ -18,6 +26,12 @@ laroseda & fixed & sft & 4 & 0.152 & 0.152 & 0.036 & 0.036 \\
 laroseda & fixed & sft & 8 & 0.153 & 0.153 & 0.033 & 0.033 \\
 laroseda & oracle & base & oracle & 0.018 & 0.018 & 0.004 & 0.004 \\
 laroseda & oracle & sft & oracle & 0.208 & 0.208 & 0.100 & 0.100 \\
+rowiki & cal & base & 16 & 0.034 & 0.035 & 0.001 & 0.001 \\
+rowiki & cal & base & 32 & 0.039 & 0.040 & 0.005 & 0.005 \\
+rowiki & cal & base & 8 & 0.018 & 0.019 & 0.000 & 0.000 \\
+rowiki & cal & sft & 16 & 0.054 & 0.055 & 0.007 & 0.007 \\
+rowiki & cal & sft & 32 & 0.090 & 0.092 & 0.017 & 0.018 \\
+rowiki & cal & sft & 8 & 0.035 & 0.036 & 0.003 & 0.003 \\
 rowiki & dreamon & dreamon & 16 & 0.080 & 0.081 & 0.013 & 0.013 \\
 rowiki & dreamon & dreamon & 32 & 0.125 & 0.127 & 0.027 & 0.028 \\
 rowiki & dreamon & dreamon & 8 & 0.029 & 0.029 & 0.004 & 0.004 \\

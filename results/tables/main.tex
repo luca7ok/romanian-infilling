@@ -6,6 +6,14 @@
 \toprule
 Dataset & Method & Ckpt & $L_{\text{init}}$ & BLEU-2 & ROUGE-L & Len err & Exact & Fwds \\
 \midrule
+laroseda & cal & base & 2 & 0.003 & 0.015 & 7.94 & 6.4\% & 8.2 \\
+laroseda & cal & base & 4 & 0.002 & 0.014 & 7.49 & 6.1\% & 10.9 \\
+laroseda & cal & base & 8 & 0.002 & 0.016 & 6.53 & 4.3\% & 16.4 \\
+laroseda & cal & base & 16 & 0.001 & 0.015 & 8.86 & 2.5\% & 25.6 \\
+laroseda & cal & sft & 2 & 0.054 & 0.152 & 8.23 & 8.6\% & 6.8 \\
+laroseda & cal & sft & 4 & 0.055 & 0.158 & 7.91 & 8.8\% & 8.9 \\
+laroseda & cal & sft & 8 & 0.052 & 0.162 & 7.30 & 8.0\% & 13.6 \\
+laroseda & cal & sft & 16 & 0.044 & 0.153 & 7.77 & 6.5\% & 22.9 \\
 laroseda & dreamon & dreamon & 2 & 0.034 & 0.105 & 8.61 & 7.3\% & 75.6 \\
 laroseda & dreamon & dreamon & 4 & 0.036 & 0.108 & 8.54 & 7.6\% & 82.1 \\
 laroseda & fixed & base & 2 & 0.001 & 0.010 & 8.30 & 7.1\% & 2.0 \\
@@ -18,7 +26,13 @@ laroseda & fixed & sft & 8 & 0.033 & 0.153 & 5.62 & 5.3\% & 8.0 \\
 laroseda & fixed & sft & 16 & 0.027 & 0.128 & 7.55 & 3.4\% & 16.0 \\
 laroseda & oracle & base & oracle & 0.004 & 0.018 & 0.00 & 100.0\% & 10.2 \\
 laroseda & oracle & sft & oracle & 0.100 & 0.208 & 0.00 & 100.0\% & 10.2 \\
-roc & fixed & base & 8 & 0.023 & 0.139 & 2.88 & 11.6\% & 8.0 \\
+rowiki & cal & base & 8 & 0.000 & 0.018 & 30.91 & 0.4\% & 15.9 \\
+rowiki & cal & base & 16 & 0.001 & 0.034 & 22.88 & 1.5\% & 25.6 \\
+rowiki & cal & base & 32 & 0.005 & 0.039 & 14.18 & 2.5\% & 41.3 \\
+rowiki & cal & sft & 8 & 0.003 & 0.035 & 35.29 & 0.1\% & 12.7 \\
+rowiki & cal & sft & 16 & 0.007 & 0.054 & 33.15 & 0.2\% & 21.3 \\
+rowiki & cal & sft & 32 & 0.017 & 0.090 & 24.24 & 1.7\% & 37.5 \\
+rowiki & cal & sft-n200-dev & 8 & 0.001 & 0.029 & 33.52 & 0.0\% & 12.6 \\
 rowiki & dreamon & dreamon & 8 & 0.004 & 0.029 & 35.95 & 0.1\% & 11.1 \\
 rowiki & dreamon & dreamon & 16 & 0.013 & 0.080 & 28.39 & 0.9\% & 25.4 \\
 rowiki & dreamon & dreamon & 32 & 0.027 & 0.125 & 17.34 & 2.6\% & 76.0 \\
@@ -28,6 +42,7 @@ rowiki & fixed & base & 32 & 0.005 & 0.038 & 13.93 & 2.8\% & 32.0 \\
 rowiki & fixed & sft & 8 & 0.007 & 0.100 & 30.66 & 0.2\% & 8.0 \\
 rowiki & fixed & sft & 16 & 0.020 & 0.127 & 23.03 & 1.6\% & 16.0 \\
 rowiki & fixed & sft & 32 & 0.033 & 0.135 & 13.93 & 2.8\% & 32.0 \\
+rowiki & fixed & sft-n200-dev & 8 & 0.010 & 0.096 & 28.61 & 0.0\% & 8.0 \\
 rowiki & oracle & base & oracle & 0.005 & 0.037 & 0.00 & 100.0\% & 38.7 \\
 rowiki & oracle & sft & oracle & 0.038 & 0.140 & 0.00 & 100.0\% & 38.7 \\
 \bottomrule
